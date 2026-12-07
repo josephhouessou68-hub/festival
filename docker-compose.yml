@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: madforbounce-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: madforbounce
+    ports:
+      - "5433:5432"
+    volumes:
+      - madforbounce-pgdata:/var/lib/postgresql/data
+
+volumes:
+  madforbounce-pgdata:

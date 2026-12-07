@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Mad for Bounce</title>
+  <meta name="description" content="Connecte-toi à ton espace festivalier Mad for Bounce pour retrouver tes informations et tes billets.">
+  <meta name="theme-color" content="#0a0810">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/account-nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header site-header--solid">
+    <div class="container nav-bar">
+      <div class="nav-side nav-side--left">
+        <nav aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="infos.html">Infos pratiques</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="brand" href="index.html">
+        <span>Festival afro-urbain</span>
+        <strong>Mad for Bounce</strong>
+      </a>
+      <div class="nav-side nav-side--right">
+        <a class="nav-cta" href="billetterie.html">Pass 2026</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="primary-nav">
+      <div class="nav-overlay__inner">
+        <div>
+          <p class="nav-overlay__eyebrow">Menu</p>
+          <ul class="nav-overlay__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="infos.html">Infos pratiques</a></li>
+          </ul>
+        </div>
+        <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
+        <div class="nav-overlay__meta">
+          <p>21—23 août 2026<br>Cotonou, Bénin</p>
+          <p><a href="mailto:contact@madforbounce.bj">contact@madforbounce.bj</a><br><a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener">Instagram</a></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Espace festivalier</p>
+        <h1>Connexion<span class="text-orange">.</span></h1>
+        <p class="lead">Retrouve tes informations et tes billets. Un seul compte pour vivre Mad for Bounce de l'intérieur.</p>
+        <div class="page-hero__meta">
+          <span>21—23 août 2026</span>
+          <span>Cotonou, Bénin</span>
+          <span>Accès sécurisé</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-layout">
+        <div class="auth-card">
+          <p class="eyebrow">Déjà festivalier ?</p>
+          <h2>Entre dans ton espace.</h2>
+          <p class="auth-card__intro">Connecte-toi avec l'adresse e-mail utilisée lors de ta pré-inscription ou de ton achat de billet.</p>
+
+          <form data-login-form novalidate>
+            <div class="field">
+              <label for="login-email">E-mail</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" inputmode="email" required aria-describedby="login-email-error">
+              <p class="field__error" id="login-email-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="login-password">Mot de passe</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+              <p class="field__error" id="login-password-error" data-error-for="password"></p>
+            </div>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Se connecter</button>
+            <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="auth-alt">
+            <a href="/mot-de-passe-oublie">Mot de passe oublié ?</a>
+            <span>Pas encore de compte ? <a href="/inscription">Créer mon compte</a></span>
+          </div>
+        </div>
+
+        <aside class="auth-aside">
+          <p class="eyebrow">Ton pass, ton espace</p>
+          <h2>Ton festival,<br><span>en un clin d'œil.</span></h2>
+          <p>Un espace personnel pour garder le lien avec Mad for Bounce avant, pendant et après le festival.</p>
+          <ul class="check-list">
+            <li>Consulte tes billets et leur statut</li>
+            <li>Retrouve les références et QR codes de tes pass</li>
+            <li>Vérifie tes informations festivalier</li>
+          </ul>
+          <p class="auth-note">Un souci de connexion ? Écris-nous à <a href="mailto:billetterie@madforbounce.bj">billetterie@madforbounce.bj</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Rendez-vous en 2026</p>
+          <h2>On se retrouve<br><span>dans le bounce.</span></h2>
+        </div>
+        <form class="newsletter-form" data-newsletter>
+          <label class="sr-only" for="footer-email-login">Ton adresse e-mail</label>
+          <input id="footer-email-login" name="email" type="email" autocomplete="email" placeholder="Ton e-mail" required>
+          <button class="btn btn--primary" type="submit">OK</button>
+          <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span>Festival afro-urbain</span>
+            <strong>Mad for Bounce</strong>
+          </a>
+          <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, du 21 au 23 août 2026 à Cotonou.</p>
+          <div class="socials">
+            <a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
+            <a href="https://www.tiktok.com/@madforbounce.bj" target="_blank" rel="noopener" aria-label="TT — TikTok">TT</a>
+            <a href="https://www.youtube.com/@madforbounce" target="_blank" rel="noopener" aria-label="YT — YouTube">YT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Festival</h3>
+          <ul>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="programme.html#line-up">Line-up</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="index.html#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratique</h3>
+          <ul>
+            <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="infos.html#acces">Comment venir</a></li>
+            <li><a href="infos.html#faq">FAQ</a></li>
+            <li><a href="infos.html#accessibilite">Accessibilité</a></li>
+            <li><a href="infos.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Légal</h3>
+          <ul>
+            <li><a href="mentions-legales.html#mentions">Mentions légales</a></li>
+            <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+            <li><a href="mentions-legales.html#cookies">Cookies</a></li>
+            <li><a href="mentions-legales.html#cgv">CGV</a></li>
+            <li><a href="billetterie.html#gerer">Gérer ma réservation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Mad for Bounce. Tous droits réservés.</p>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+          <li><a href="billetterie.html#gerer">Billetterie</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

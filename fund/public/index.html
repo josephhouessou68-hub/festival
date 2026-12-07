@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0810" />
+    <title>MFB Fund Ops</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="login" class="login" hidden>
+      <form id="login-form" class="login__card">
+        <div class="brand brand--stacked">
+          <span class="brand__mark">MFB</span>
+          <span class="brand__text">Fund Ops<small>Pilotage du financement</small></span>
+        </div>
+        <p class="login__intro">Cet espace est protege. Saisis le mot de passe configuré pour continuer.</p>
+        <label class="field">
+          <span>Mot de passe</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Entrer</button>
+      </form>
+    </div>
+
+    <div id="app" class="app" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#/dashboard">
+          <span class="brand__mark">MFB</span>
+          <span class="brand__text">Fund Ops<small>Sprint J1-J21</small></span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#/dashboard" data-route="dashboard"><span class="nav__dot"></span>Tableau de bord</a>
+          <a href="#/sprint" data-route="sprint"><span class="nav__dot"></span>Sprint J1-J21</a>
+          <a href="#/pipeline" data-route="pipeline"><span class="nav__dot"></span>Pipeline</a>
+          <a href="#/flux" data-route="flux"><span class="nav__dot"></span>Flux</a>
+          <a href="#/engagements" data-route="engagements"><span class="nav__dot"></span>Engagements</a>
+          <a href="#/scenarios" data-route="scenarios"><span class="nav__dot"></span>Scenarios</a>
+          <a href="#/rapports" data-route="rapports"><span class="nav__dot"></span>Rapports</a>
+          <a href="#/parametres" data-route="parametres"><span class="nav__dot"></span>Parametres</a>
+        </nav>
+        <div class="sidebar__foot">
+          <div id="side-target" class="mini-target"></div>
+          <button id="logout" class="btn btn--ghost btn--small" type="button" hidden>Se deconnecter</button>
+          <p class="sidebar__version" id="version">v1.0.0</p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Mad For Bounce · Cotonou</p>
+            <h1 id="page-title">Tableau de bord</h1>
+          </div>
+          <div class="topbar__actions">
+            <a class="btn btn--ghost btn--small" href="/api/export/snapshot.json">Snapshot JSON</a>
+            <button class="btn btn--ghost btn--small" type="button" data-action="refresh">Actualiser</button>
+          </div>
+        </header>
+        <main id="view" class="view"></main>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "contractAddress": "0x666d0c3da3dbc946d5128d06115bb4eed4595580",
+  "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "scanner": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "rpcUrl": "http://127.0.0.1:8545",
+  "totalMinted": 30000
+}

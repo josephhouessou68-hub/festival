@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billet Mad For Bounce Festival</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0b0b0f; font-family: 'Helvetica Neue', Arial, sans-serif; color: #ffffff;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #0b0b0f; padding: 24px 12px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 560px; background-color: #16161e; border-radius: 16px; overflow: hidden; border: 1px solid #2a2a38;">
+          
+          <!-- Banniere superieure aux couleurs de la categorie -->
+          <tr>
+            <td style="background-color: {{TIER_COLOR}}; padding: 14px 24px; text-align: center;">
+              <span style="color: {{TIER_TEXT_COLOR}}; font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">
+                PASS OFFICIEL · {{TIER_NAME}}
+              </span>
+            </td>
+          </tr>
+
+          <!-- En-tete Festival -->
+          <tr>
+            <td style="padding: 28px 28px 16px 28px; text-align: center;">
+              <h1 style="margin: 0; font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #ffffff;">
+                MAD FOR BOUNCE
+              </h1>
+              <p style="margin: 6px 0 0 0; font-size: 13px; color: #a0a0b8; letter-spacing: 1.5px; text-transform: uppercase;">
+                Place de l'Amazone · Cotonou, Bénin
+              </p>
+            </td>
+          </tr>
+
+          <!-- Message personnalise -->
+          <tr>
+            <td style="padding: 8px 28px 20px 28px; font-size: 15px; line-height: 1.6; color: #d8d8e8;">
+              Bonjour <strong>{{BUYER_NAME}}</strong>,<br>
+              Votre billet NFT est confirmé. Présentez ce pass au guichet d'accréditation pour récupérer votre <strong>bracelet NFC {{TIER_NAME}}</strong>.
+            </td>
+          </tr>
+
+          <!-- Carte Details du Billet -->
+          <tr>
+            <td style="padding: 0 28px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #1f1f2b; border-radius: 12px; border: 1px solid #323246; padding: 18px;">
+                <tr>
+                  <td style="padding-bottom: 12px; border-bottom: 1px dashed #3a3a50;">
+                    <span style="font-size: 11px; color: #8c8ca6; text-transform: uppercase; display: block;">Numéro de série bracelet</span>
+                    <span style="font-size: 20px; font-weight: 800; color: {{TIER_COLOR}}; letter-spacing: 1px;">{{SERIAL_NUMBER}}</span>
+                  </td>
+                  <td align="right" style="padding-bottom: 12px; border-bottom: 1px dashed #3a3a50;">
+                    <span style="font-size: 11px; color: #8c8ca6; text-transform: uppercase; display: block;">Catégorie</span>
+                    <span style="font-size: 16px; font-weight: 700; color: #ffffff;">{{TIER_NAME}}</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding-top: 12px;">
+                    <span style="font-size: 11px; color: #8c8ca6; text-transform: uppercase; display: block;">Activation automatique du bracelet</span>
+                    <span style="font-size: 13px; color: #e2e2f0;">Du <strong>19 Août 2027 (00h00)</strong> au <strong>22 Août 2027 (00h00)</strong></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding-top: 10px;">
+                    <span style="font-size: 11px; color: #8c8ca6; text-transform: uppercase; display: block;">Adresse Wallet NFT</span>
+                    <span style="font-size: 11px; font-family: monospace; color: #9a9ab5; word-break: break-all;">{{WALLET_ADDRESS}}</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- QR Code -->
+          <tr>
+            <td style="padding: 26px 28px; text-align: center;">
+              <div style="display: inline-block; background-color: #ffffff; padding: 14px; border-radius: 14px;">
+                <img src="cid:ticket_qr" alt="QR Code {{SERIAL_NUMBER}}" width="190" height="190" style="display: block;" />
+              </div>
+              <p style="margin: 12px 0 0 0; font-size: 12px; color: #9a9ab5;">
+                Code de retrait : <strong>{{SERIAL_NUMBER}}</strong> · Usage personnel
+              </p>
+            </td>
+          </tr>
+
+          <!-- Pied de page -->
+          <tr>
+            <td style="background-color: #111118; padding: 18px 28px; text-align: center; border-top: 1px solid #242432;">
+              <p style="margin: 0; font-size: 12px; color: #7a7a92; line-height: 1.5;">
+                Besoin d'aide ? Contactez-nous : <a href="mailto:madforbounce@gmail.com" style="color: #ffffff; text-decoration: none;">madforbounce@gmail.com</a><br>
+                © 2027 Mad For Bounce Festival — Cotonou, Bénin
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

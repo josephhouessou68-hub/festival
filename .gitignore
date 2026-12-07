@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*_files/
+*.zip
+ticket/wallet-py/
+*wallets*.json
+*.keystore
+*wallets*.csv
+ticket/wallets_mdf26.*
+fund/*.csv

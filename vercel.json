@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": null,
+  "buildCommand": "node scripts/build-static.js",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index?path=$1" },
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/programme", "destination": "/programme.html" },
+    { "source": "/billetterie", "destination": "/billetterie.html" },
+    { "source": "/infos", "destination": "/infos.html" },
+    { "source": "/mentions-legales", "destination": "/mentions-legales.html" },
+    { "source": "/connexion", "destination": "/connexion.html" },
+    { "source": "/inscription", "destination": "/inscription.html" },
+    { "source": "/mon-compte", "destination": "/mon-compte.html" },
+    { "source": "/mot-de-passe-oublie", "destination": "/mot-de-passe-oublie.html" }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 10
+    }
+  }
+}
