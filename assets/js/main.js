@@ -289,6 +289,60 @@ if (bookingDialog) {
     }
   });
 
+  const payButton = bookingDialog.querySelector("#booking-pay");
+
+  if (bookingForm && payButton) {
+    payButton.addEventListener("click", async () => {
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(bookingForm).entries());
+      const passParts = String(data.pass || "").split(" — ");
+      if (passParts.length > 1) {
+        passParts.pop();
+      }
+      const passType = passParts.join(" — ");
+
+      const showMessage = (text, isError) => {
+        if (!bookingMessage) {
+          return;
+        }
+        bookingMessage.textContent = text;
+        bookingMessage.classList.toggle("is-error", Boolean(isError));
+        bookingMessage.classList.toggle("is-success", !isError);
+      };
+
+      payButton.disabled = true;
+      showMessage("Redirection vers le paiement sécurisé…", false);
+
+      try {
+        const response = await fetch("/api/pay/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            pass: passType,
+            prenom: data.prenom,
+            nom: data.nom,
+            email: data.email,
+            quantite: Number(data.quantite) || 1,
+          }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (response.ok && payload.checkoutUrl) {
+          window.location.assign(payload.checkoutUrl);
+          return;
+        }
+        showMessage(payload.error || "Le paiement est momentanément indisponible. Réessaie dans un instant.", true);
+      } catch (error) {
+        showMessage("Connexion impossible. Vérifie ton réseau et réessaie.", true);
+      }
+      payButton.disabled = false;
+    });
+  }
+
   if (bookingForm) {
     bookingForm.addEventListener("submit", async (event) => {
       event.preventDefault();
