@@ -20,6 +20,7 @@
     if (!response.ok) {
       const error = new Error(data.error || "Une erreur est survenue. Réessaie dans un instant.");
       error.fields = data.fields || {};
+      error.code = data.code || "";
       error.status = response.status;
       throw error;
     }
@@ -140,6 +141,10 @@
         });
         window.location.assign(safeNext(params.get("next")));
       } catch (error) {
+        if (error.code === "EMAIL_NOT_VERIFIED") {
+          window.location.assign(`/inscription?verifier=1&email=${encodeURIComponent(email)}`);
+          return;
+        }
         setMessage(message, error.message, "is-error");
         if (Object.keys(error.fields || {}).length) {
           applyErrors(loginForm, error.fields);
@@ -150,6 +155,83 @@
   }
 
   const registerForm = document.querySelector("[data-register-form]");
+  const verifyForm = document.querySelector("[data-verify-form]");
+  let verifyEmail = "";
+
+  const showVerify = (email, sent) => {
+    if (!verifyForm) {
+      return;
+    }
+    verifyEmail = email;
+    if (registerForm) {
+      registerForm.hidden = true;
+    }
+    verifyForm.hidden = false;
+    const intro = verifyForm.querySelector("[data-verify-intro]");
+    if (intro) {
+      intro.textContent = sent
+        ? `Nous venons d'envoyer un code à 6 chiffres à ${email}. Il est valable 10 minutes. Pense à vérifier tes spams.`
+        : `L'e-mail n'a pas pu partir. Appuie sur « Renvoyer le code » pour réessayer (${email}).`;
+    }
+    const codeInput = verifyForm.elements.namedItem("code");
+    if (codeInput) {
+      codeInput.focus();
+    }
+  };
+
+  if (verifyForm) {
+    const message = verifyForm.querySelector("[data-form-message]");
+    const submit = verifyForm.querySelector('button[type="submit"]');
+    const resend = verifyForm.querySelector("[data-resend-code]");
+
+    if (params.get("verifier") === "1" && emailPattern.test(params.get("email") || "")) {
+      showVerify(String(params.get("email")).toLowerCase(), true);
+    }
+
+    verifyForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearErrors(verifyForm);
+      setMessage(message, "", null);
+      const code = String(verifyForm.elements.namedItem("code").value || "").trim();
+      if (!/^[0-9]{6}$/.test(code)) {
+        applyErrors(verifyForm, { code: "Saisis le code à 6 chiffres." });
+        return;
+      }
+      setLoading(submit, true, "Vérification…");
+      try {
+        await api("/api/auth/verify-email", {
+          method: "POST",
+          body: JSON.stringify({ email: verifyEmail, code }),
+        });
+        window.location.assign(`/connexion?inscription=1&email=${encodeURIComponent(verifyEmail)}`);
+      } catch (error) {
+        setMessage(message, error.message, "is-error");
+        if (Object.keys(error.fields || {}).length) {
+          applyErrors(verifyForm, error.fields);
+        }
+        setLoading(submit, false);
+      }
+    });
+
+    if (resend) {
+      resend.addEventListener("click", async () => {
+        setMessage(message, "", null);
+        resend.disabled = true;
+        try {
+          const data = await api("/api/auth/resend-code", {
+            method: "POST",
+            body: JSON.stringify({ email: verifyEmail }),
+          });
+          setMessage(message, data.message, "is-success");
+        } catch (error) {
+          setMessage(message, error.message, "is-error");
+        }
+        window.setTimeout(() => {
+          resend.disabled = false;
+        }, 30000);
+      });
+    }
+  }
 
   if (registerForm) {
     const message = registerForm.querySelector("[data-form-message]");
@@ -198,13 +280,11 @@
 
       setLoading(submit, true, "Création du compte…");
       try {
-        await api("/api/auth/register", {
+        const created = await api("/api/auth/register", {
           method: "POST",
           body: JSON.stringify(values),
         });
-        window.location.assign(
-          `/connexion?inscription=1&email=${encodeURIComponent(values.email)}`
-        );
+        showVerify(values.email, created.emailSent !== false);
       } catch (error) {
         setMessage(message, error.message, "is-error");
         if (Object.keys(error.fields || {}).length) {
@@ -217,16 +297,11 @@
 
   const forgotForm = document.querySelector("[data-forgot-form]");
   const resetForm = document.querySelector("[data-reset-form]");
-  const token = params.get("token");
+  let resetEmail = "";
 
   if (forgotForm && resetForm) {
-    if (token) {
-      forgotForm.hidden = true;
-      resetForm.hidden = false;
-    } else {
-      forgotForm.hidden = false;
-      resetForm.hidden = true;
-    }
+    forgotForm.hidden = false;
+    resetForm.hidden = true;
   }
 
   if (forgotForm) {
@@ -251,17 +326,16 @@
           body: JSON.stringify({ email }),
         });
         setMessage(message, data.message, "is-success");
-        if (data.resetUrl) {
-          const link = document.createElement("a");
-          link.href = data.resetUrl;
-          link.textContent = "Ouvrir le lien de réinitialisation (mode local)";
-          link.style.display = "inline-block";
-          link.style.marginTop = "0.4rem";
-          link.style.color = "var(--blue)";
-          link.style.textDecoration = "underline";
-          link.style.textUnderlineOffset = "3px";
-          message.appendChild(document.createElement("br"));
-          message.appendChild(link);
+        if (resetForm) {
+          resetEmail = email;
+          forgotForm.hidden = true;
+          resetForm.hidden = false;
+          const resetMessage = resetForm.querySelector("[data-form-message]");
+          setMessage(resetMessage, data.message, "is-success");
+          const codeInput = resetForm.elements.namedItem("code");
+          if (codeInput) {
+            codeInput.focus();
+          }
         }
       } catch (error) {
         setMessage(message, error.message, "is-error");
@@ -287,8 +361,9 @@
       const passwordConfirm = String(resetForm.elements.namedItem("passwordConfirm").value || "");
       const fields = {};
 
-      if (!token) {
-        fields.token = "Le lien de réinitialisation est invalide.";
+      const code = String(resetForm.elements.namedItem("code").value || "").trim();
+      if (!/^[0-9]{6}$/.test(code)) {
+        fields.code = "Saisis le code à 6 chiffres reçu par e-mail.";
       }
       if (password.length < 8) {
         fields.password = "Le mot de passe doit contenir au moins 8 caractères.";
@@ -307,7 +382,7 @@
       try {
         const data = await api("/api/auth/reset", {
           method: "POST",
-          body: JSON.stringify({ token, password, passwordConfirm }),
+          body: JSON.stringify({ email: resetEmail, code, password, passwordConfirm }),
         });
         setMessage(message, data.message, "is-success");
         resetForm.reset();
@@ -396,7 +471,7 @@
 
         const kicker = document.createElement("p");
         kicker.className = "ticket-kicker";
-        kicker.textContent = "E-billet · 21—23 août 2026 · Cotonou";
+        kicker.textContent = "E-billet · 20—21 août 2027 · Cotonou";
 
         const top = document.createElement("div");
         top.className = "ticket-card__top";
@@ -445,6 +520,16 @@
         serial.className = "ticket-serial";
         serial.textContent = ticket.reference;
         qr.append(image, qrLabel, serial);
+
+        if (ticket.status === "paye") {
+          const view = document.createElement("a");
+          view.className = "ticket-card__view";
+          view.href = `/api/tickets/${encodeURIComponent(ticket.id)}/image`;
+          view.target = "_blank";
+          view.rel = "noopener";
+          view.textContent = "Voir mon billet";
+          body.appendChild(view);
+        }
 
         card.append(body, qr);
         list.appendChild(card);

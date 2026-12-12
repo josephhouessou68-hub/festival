@@ -7,7 +7,9 @@
   <meta name="description" content="Réinitialise ton mot de passe pour accéder à ton espace festivalier Mad for Bounce.">
   <meta name="theme-color" content="#0a0810">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -35,8 +37,7 @@
         </nav>
       </div>
       <a class="brand" href="index.html">
-        <span>Festival afro-urbain</span>
-        <strong>Mad for Bounce</strong>
+        <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
       </a>
       <div class="nav-side nav-side--right">
         <a class="nav-cta" href="billetterie.html">Pass 2026</a>
@@ -72,7 +73,7 @@
       <div class="container">
         <p class="eyebrow">Espace festivalier</p>
         <h1>Mot de passe<br><span class="text-orange">oublié.</span></h1>
-        <p class="lead">Pas de panique. Indique ton adresse e-mail et nous t'enverrons un lien pour choisir un nouveau mot de passe.</p>
+        <p class="lead">Pas de panique. Indique ton adresse e-mail et nous t'enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.</p>
         <div class="page-hero__meta">
           <span>21—23 août 2026</span>
           <span>Cotonou, Bénin</span>
@@ -86,7 +87,7 @@
         <div class="auth-card">
           <p class="eyebrow">Réinitialisation</p>
           <h2>Retrouve ton accès.</h2>
-          <p class="auth-card__intro">Le lien de réinitialisation est valable 30 minutes. Pense à vérifier tes spams si tu ne reçois rien.</p>
+          <p class="auth-card__intro">Le code reçu par e-mail est valable 10 minutes. Pense à vérifier tes spams si tu ne reçois rien.</p>
 
           <form data-forgot-form novalidate>
             <div class="field">
@@ -94,12 +95,16 @@
               <input id="forgot-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="forgot-email-error">
               <p class="field__error" id="forgot-email-error" data-error-for="email"></p>
             </div>
-            <button class="btn btn--primary btn--block form-submit" type="submit">Envoyer le lien</button>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Recevoir mon code</button>
             <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
           </form>
 
           <form data-reset-form novalidate hidden>
-            <p class="field__error" data-error-for="token"></p>
+            <div class="field">
+              <label for="reset-code">Code reçu par e-mail</label>
+              <input id="reset-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required aria-describedby="reset-code-error">
+              <p class="field__error" id="reset-code-error" data-error-for="code"></p>
+            </div>
             <div class="field">
               <label for="reset-password">Nouveau mot de passe</label>
               <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-error">
@@ -125,7 +130,7 @@
           <h2>On te ramène<br><span>dans le bounce.</span></h2>
           <p>Ton compte te permet de retrouver tes billets et tes informations à tout moment, en toute sécurité.</p>
           <ul class="check-list">
-            <li>Un lien unique et valable 30 minutes</li>
+            <li>Un code unique et valable 10 minutes</li>
             <li>Ton mot de passe est chiffré, jamais stocké en clair</li>
             <li>Tes sessions sont sécurisées par cookie</li>
           </ul>
@@ -152,8 +157,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <span>Festival afro-urbain</span>
-            <strong>Mad for Bounce</strong>
+            <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
           </a>
           <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, du 21 au 23 août 2026 à Cotonou.</p>
           <div class="socials">

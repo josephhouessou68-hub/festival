@@ -7,7 +7,9 @@
   <meta name="description" content="Crée ton compte festivalier Mad for Bounce pour retrouver tes informations et tes billets.">
   <meta name="theme-color" content="#0a0810">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -35,8 +37,7 @@
         </nav>
       </div>
       <a class="brand" href="index.html">
-        <span>Festival afro-urbain</span>
-        <strong>Mad for Bounce</strong>
+        <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
       </a>
       <div class="nav-side nav-side--right">
         <a class="nav-cta" href="billetterie.html">Pass 2026</a>
@@ -125,6 +126,18 @@
             <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
           </form>
 
+          <form data-verify-form novalidate hidden>
+            <p class="auth-card__intro" data-verify-intro>Nous venons de t'envoyer un code à 6 chiffres par e-mail. Il est valable 10 minutes.</p>
+            <div class="field">
+              <label for="verify-code">Code reçu par e-mail</label>
+              <input id="verify-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required aria-describedby="verify-code-error">
+              <p class="field__error" id="verify-code-error" data-error-for="code"></p>
+            </div>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Valider mon e-mail</button>
+            <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
+            <button class="btn btn--ghost btn--block" type="button" data-resend-code>Renvoyer le code</button>
+          </form>
+
           <div class="auth-alt">
             <span>Déjà un compte ? <a href="/connexion">Se connecter</a></span>
           </div>
@@ -162,8 +175,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <span>Festival afro-urbain</span>
-            <strong>Mad for Bounce</strong>
+            <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
           </a>
           <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, du 21 au 23 août 2026 à Cotonou.</p>
           <div class="socials">

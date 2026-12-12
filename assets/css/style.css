@@ -408,6 +408,22 @@ h3 {
   transition: color 0.2s ease;
 }
 
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 56px;
+}
+
+.footer-brand .brand__logo {
+  height: 104px;
+}
+
+.loader__logo-img {
+  display: block;
+  width: min(46vw, 240px);
+  height: auto;
+}
+
 .brand:hover strong {
   color: var(--acid);
 }
@@ -1042,6 +1058,10 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+
+.pass-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .pass-tile {
@@ -1973,6 +1993,18 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+.pass-grid--four .pass-card__media {
+  aspect-ratio: 3 / 1;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+}
+
+.pass-grid--four .pass-card__media img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .pass-card__name {
@@ -2956,4 +2988,11 @@ h3 {
   .jungle__leaf {
     animation: none;
   }
+}
+
+.ticket-card__view {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+  text-decoration: underline;
 }
