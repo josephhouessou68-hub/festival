@@ -442,7 +442,7 @@
         title.textContent = "Aucun billet pour le moment.";
         const text = document.createElement("p");
         text.textContent =
-          "Tes pré-réservations et tes billets apparaîtront ici dès qu'ils seront rattachés à ton adresse e-mail.";
+          "Tes billets apparaîtront ici dès ton achat, avec la même adresse e-mail.";
         const link = document.createElement("a");
         link.className = "btn btn--primary";
         link.href = "billetterie.html";
@@ -482,7 +482,7 @@
 
         const status = document.createElement("span");
         status.className = "ticket-status";
-        status.textContent = ticket.statusLabel || "Pré-réservé";
+        status.textContent = ticket.statusLabel || "En attente de paiement";
 
         top.append(type, status);
 
