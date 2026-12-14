@@ -499,7 +499,7 @@
           badge.className = `ticket-art__status${ticket.status === "paye" ? " is-paid" : ""}`;
           badge.textContent = ticket.statusLabel || "";
           const picture = document.createElement("img");
-          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=3`;
+          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=4`;
           picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
           picture.width = 1500;
           picture.height = 500;
