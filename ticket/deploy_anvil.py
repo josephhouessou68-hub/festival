@@ -97,6 +97,8 @@ def get_tier_id_by_index(index: int) -> int:
 def main():
     with open(COMPILED_FILE, "r", encoding="utf-8") as f:
         compiled = json.load(f)
+    if compiled.get("sourceName") != "ticket/MadForBounceTicket.sol":
+        raise RuntimeError("Artifact obsolète : exécutez npm run compile:erc1155 depuis la racine du dépôt.")
     bytecode = compiled["bytecode"]
 
     print("1. Deploiement du smart contract sur Anvil...")
@@ -127,63 +129,17 @@ def main():
     wait_for_receipt(tx_scanner)
     print(f"   Scanner autorise : {SCANNER_ADDRESS}")
 
-    with open(WALLETS_FILE, "r", encoding="utf-8") as f:
-        wallets = json.load(f)
-
-    total = len(wallets)
-    total_batches = (total + BATCH_SIZE - 1) // BATCH_SIZE
-    mint_selector = get_selector("mintAndRegisterBatch(string[],address[],uint256[])")
-
-    print(f"3. Mint de {total} billets NFT en {total_batches} lots...")
-    for i in range(0, total, BATCH_SIZE):
-        batch = wallets[i : i + BATCH_SIZE]
-        serials = [w["serial_number"] for w in batch]
-        addresses = [w["address"] for w in batch]
-        tier_ids = [
-            get_tier_id_by_index(w.get("index", i + idx + 1))
-            for idx, w in enumerate(batch)
-        ]
-
-        enc_s = enc_string_array(serials)
-        enc_a = enc_address_array(addresses)
-        enc_t = enc_uint256_array(tier_ids)
-
-        offset_s = 96
-        offset_a = offset_s + len(enc_s)
-        offset_t = offset_a + len(enc_a)
-
-        call_data = (
-            mint_selector
-            + enc_uint256(offset_s)
-            + enc_uint256(offset_a)
-            + enc_uint256(offset_t)
-            + enc_s
-            + enc_a
-            + enc_t
-        )
-
-        tx_mint = rpc_call("eth_sendTransaction", [{
-            "from": OWNER_ADDRESS,
-            "to": contract_address,
-            "data": "0x" + call_data.hex(),
-            "gas": hex(25_000_000),
-        }])
-        wait_for_receipt(tx_mint)
-
-        batch_num = (i // BATCH_SIZE) + 1
-        if batch_num % 10 == 0 or batch_num == total_batches:
-            print(f"   Lot {batch_num}/{total_batches} : {i + len(batch)}/{total} billets mintes")
-
+    # Aucun mint anticipé : les billets sont frappés un par un après confirmation SebPay.
     with open("deployment_mdf26.json", "w", encoding="utf-8") as f:
         json.dump({
             "contractAddress": contract_address,
             "owner": OWNER_ADDRESS,
             "scanner": SCANNER_ADDRESS,
             "rpcUrl": RPC_URL,
-            "totalMinted": total,
+            "totalMinted": 0,
         }, f, indent=2)
 
-    print("\nTermine ! Tous les billets ont ete mintes et sauvegardes dans deployment_mdf26.json.")
+    print("\nDéploiement terminé. Aucun billet n'a été minté.")
 
 
 if __name__ == "__main__":
