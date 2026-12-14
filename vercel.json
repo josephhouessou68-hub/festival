@@ -5,22 +5,75 @@
   "buildCommand": "node scripts/build-static.js",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index?path=$1" },
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/index", "destination": "/index.html" },
-    { "source": "/programme", "destination": "/programme.html" },
-    { "source": "/billetterie", "destination": "/billetterie.html" },
-    { "source": "/infos", "destination": "/infos.html" },
-    { "source": "/mentions-legales", "destination": "/mentions-legales.html" },
-    { "source": "/connexion", "destination": "/connexion.html" },
-    { "source": "/inscription", "destination": "/inscription.html" },
-    { "source": "/mon-compte", "destination": "/mon-compte.html" },
-    { "source": "/mot-de-passe-oublie", "destination": "/mot-de-passe-oublie.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?path=$1"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/index",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/programme",
+      "destination": "/programme.html"
+    },
+    {
+      "source": "/billetterie",
+      "destination": "/billetterie.html"
+    },
+    {
+      "source": "/infos",
+      "destination": "/infos.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/mentions-legales.html"
+    },
+    {
+      "source": "/connexion",
+      "destination": "/connexion.html"
+    },
+    {
+      "source": "/inscription",
+      "destination": "/inscription.html"
+    },
+    {
+      "source": "/mon-compte",
+      "destination": "/mon-compte.html"
+    },
+    {
+      "source": "/mot-de-passe-oublie",
+      "destination": "/mot-de-passe-oublie.html"
+    }
   ],
   "functions": {
     "api/index.js": {
       "maxDuration": 10,
       "includeFiles": "{assets/fonts/Acme-Regular.ttf,assets/img/logo-ticket.png}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/assets/(img|fonts|video|audio)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
 }

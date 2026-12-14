@@ -27,17 +27,17 @@ if (loader) {
     renderLoader(100);
     window.setTimeout(() => {
       loader.classList.add("is-done");
-    }, 320);
+    }, 150);
   };
 
   renderLoader(8);
   const loaderTimer = window.setInterval(() => {
     if (progress < 92) {
-      renderLoader(Math.min(progress + Math.random() * 14, 92));
+      renderLoader(Math.min(progress + Math.random() * 30, 92));
     }
-  }, 140);
+  }, 80);
   window.addEventListener("load", finishLoader, { once: true });
-  window.setTimeout(finishLoader, 2600);
+  window.setTimeout(finishLoader, 900);
 }
 
 document.querySelectorAll("[data-hero-video]").forEach((video) => {
