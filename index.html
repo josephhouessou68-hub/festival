@@ -45,6 +45,7 @@
             <li><a href="programme.html">Programme</a></li>
             <li><a href="billetterie.html">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
           </ul>
         </nav>
       </div>
@@ -69,12 +70,13 @@
             <li><a href="programme.html">Programme</a></li>
             <li><a href="billetterie.html">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
           </ul>
         </div>
         <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
         <div class="nav-overlay__meta">
           <p>21 août 2027<br>Cotonou, Bénin</p>
-          <p><a href="mailto:contact@madforbounce.xyz">contact@madforbounce.xyz</a><br><a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener">Instagram</a></p>
+          <p><a href="mailto:contact@madforbounce.xyz">contact@madforbounce.xyz</a><br><a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener">Instagram</a></p>
         </div>
       </div>
     </div>
@@ -179,61 +181,65 @@
         <div class="section-head section-head--row">
           <div>
             <p class="eyebrow">Billetterie 2027</p>
-            <h2>Trois façons d'entrer dans le bounce.</h2>
+            <h2>Quatre façons d'entrer dans le bounce.</h2>
           </div>
           <a class="btn btn--ghost" href="billetterie.html">Tous les pass</a>
         </div>
-        <div class="pass-grid">
-          <article class="pass-tile">
-            <div class="pass-tile__media">
-              <img src="assets/img/pass-1.webp" alt="Ticket Standard Mad for Bounce 2027" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">1 jour</span>
+        <div class="pass-grid pass-grid--four">
+          <article class="pass-card reveal">
+            <div class="pass-card__media">
+              <img src="assets/img/ticket-standard.webp" alt="Billet Standard Mad for Bounce 2027" width="960" height="320" loading="lazy">
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">Standard</p>
-                  <h3>1 jour</h3>
-                </div>
-                <p class="pass-tile__price">15 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Samedi 21 août. Concerts, DJ sets, village et animations du jour.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Acheter <span aria-hidden="true">↘</span></a>
-            </div>
+            <p class="pass-card__name">Standard</p>
+            <p class="pass-card__price">10 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Le festival, tout simplement.</p>
+            <ul class="check-list">
+              <li>Accès aux scènes, au village et aux animations</li>
+              <li>E-billet nominatif avec QR code</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="billetterie.html#passes">Acheter</a>
           </article>
-          <article class="pass-tile">
-            <div class="pass-tile__media">
-              <img src="assets/img/pass-2.webp" alt="Ticket VIP Mad for Bounce 2027" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">VIP</span>
+          <article class="pass-card pass-card--featured reveal">
+            <span class="pass-card__badge">Le plus choisi</span>
+            <div class="pass-card__media">
+              <img src="assets/img/ticket-premium.webp" alt="Billet Premium Mad for Bounce 2027" width="960" height="320" loading="lazy">
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">VIP</p>
-                  <h3>1 jour</h3>
-                </div>
-                <p class="pass-tile__price">25 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Accès 1 jour + entrée prioritaire, espace VIP et welcome drink.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Acheter <span aria-hidden="true">↘</span></a>
-            </div>
+            <p class="pass-card__name">Premium</p>
+            <p class="pass-card__price">35 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Une expérience au cran au-dessus.</p>
+            <ul class="check-list">
+              <li>Accès aux scènes, au village et aux animations</li>
+              <li>E-billet nominatif avec QR code</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="billetterie.html#passes">Acheter</a>
           </article>
-          <article class="pass-tile">
-            <div class="pass-tile__media">
-              <img src="assets/img/pass-3.webp" alt="Ticket Pass 3 jours Mad for Bounce 2027" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">Le + choisi</span>
+          <article class="pass-card reveal">
+            <div class="pass-card__media">
+              <img src="assets/img/ticket-vip.webp" alt="Billet VIP Mad for Bounce 2027" width="960" height="320" loading="lazy">
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">Pass 3 jours</p>
-                  <h3>3 jours</h3>
-                </div>
-                <p class="pass-tile__price">35 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Les trois jours du festival, sans rien manquer. Toutes les scènes et le village.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Acheter <span aria-hidden="true">↘</span></a>
+            <p class="pass-card__name">VIP</p>
+            <p class="pass-card__price">50 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Le festival avec un accès privilégié.</p>
+            <ul class="check-list">
+              <li>Accès aux scènes, au village et aux animations</li>
+              <li>Espace VIP &amp; entrée prioritaire</li>
+              <li>Welcome drink</li>
+              <li>E-billet nominatif avec QR code</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="billetterie.html#passes">Acheter</a>
+          </article>
+          <article class="pass-card reveal">
+            <div class="pass-card__media">
+              <img src="assets/img/ticket-salon.webp" alt="Billet Pass Salon Mad for Bounce 2027" width="960" height="320" loading="lazy">
             </div>
+            <p class="pass-card__name">Pass Salon</p>
+            <p class="pass-card__price">750 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Édition limitée : 100 exemplaires.</p>
+            <ul class="check-list">
+              <li>Accès aux scènes, au village et aux animations</li>
+              <li>E-billet nominatif avec QR code</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="billetterie.html#passes">Acheter</a>
           </article>
         </div>
       </div>
@@ -260,47 +266,7 @@
       </div>
     </section>
 
-    <section class="section gallery-carousel">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Galerie</p>
-            <h2>Le bounce en images.</h2>
-          </div>
-        </div>
-        <div class="carousel carousel--gallery" data-carousel>
-          <div class="carousel__head">
-            <p class="eyebrow">Souvenirs des éditions passées</p>
-            <div class="carousel__controls">
-              <span class="carousel__count" data-carousel-count>01 / 04</span>
-              <button class="carousel__btn" type="button" data-carousel-prev aria-label="Image précédente">←</button>
-              <button class="carousel__btn" type="button" data-carousel-next aria-label="Image suivante">→</button>
-            </div>
-          </div>
-          <div class="carousel__track" data-carousel-track role="group" aria-label="Défilement de la galerie" tabindex="0">
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-1.webp" alt="Scène et public éclairés pendant un concert" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Scène principale</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-2.webp" alt="Moment de danse devant la scène principale" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Full Bounce</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-crowd.webp" alt="Public dense et coloré sous les lumières" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Cotonou</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/hero.webp" alt="Ambiance nocturne du festival" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Closing Day</span></figcaption>
-            </figure>
-          </div>
-          <div class="carousel__progress"><i></i></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sponsors">
+        <section class="sponsors">
       <div class="container">
         <p class="eyebrow">Partenaires &amp; lieux</p>
         <div class="logo-row">
@@ -352,7 +318,7 @@
           </a>
           <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, le 21 août 2027 à Cotonou.</p>
           <div class="socials">
-            <a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
+            <a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
             <a href="https://www.tiktok.com/@madforbounce.bj" target="_blank" rel="noopener" aria-label="TT — TikTok">TT</a>
             <a href="https://www.youtube.com/@madforbounce" target="_blank" rel="noopener" aria-label="YT — YouTube">YT</a>
           </div>

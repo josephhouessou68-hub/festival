@@ -50,6 +50,10 @@
     const loggedIn = Boolean(user);
     accountLink.href = loggedIn ? "/mon-compte" : "/connexion";
     accountLink.textContent = loggedIn ? "Mon compte" : "Connexion";
+    document.querySelectorAll("[data-account-nav]").forEach((link) => {
+      link.href = loggedIn ? "/mon-compte" : "/connexion";
+      link.textContent = loggedIn ? "Mon compte" : "Connexion";
+    });
   };
 
   fetch("/api/me", {
