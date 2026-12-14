@@ -461,7 +461,7 @@
       }
     };
 
-    const renderTickets = (tickets) => {
+    const renderTickets = (tickets, chain, wallet) => {
       if (!ticketsRoot) {
         return;
       }
@@ -520,6 +520,24 @@
           addDetail("Prix", ticket.price || "—");
           addDetail("Quantité", `${ticket.quantite || 1} pass`);
           caption.append(details);
+          if (ticket.status === "paye" && chain && chain.enabled) {
+            const nft = document.createElement("p");
+            nft.className = "ticket-art__nft";
+            if (ticket.nftTokenId) {
+              const link = document.createElement("a");
+              link.href = `${chain.explorer}/token/${chain.contract}?a=${encodeURIComponent(ticket.nftTokenId)}`;
+              link.target = "_blank";
+              link.rel = "noopener";
+              link.textContent = `NFT #${ticket.nftTokenId} · voir sur la blockchain`;
+              nft.append(link);
+              if (ticket.used) {
+                nft.append(document.createTextNode(" · utilisé"));
+              }
+            } else {
+              nft.textContent = "NFT en cours de création…";
+            }
+            caption.append(nft);
+          }
           if (ticket.status === "paye") {
             const download = document.createElement("a");
             download.href = picture.src;
@@ -543,6 +561,13 @@
       });
 
       ticketsRoot.appendChild(list);
+
+      if (wallet && chain && chain.enabled) {
+        const walletNote = document.createElement("p");
+        walletNote.className = "account-panel__hint";
+        walletNote.textContent = `Ton wallet de billets (${chain.network}) : ${wallet}`;
+        ticketsRoot.appendChild(walletNote);
+      }
     };
 
     if (logoutButton) {
@@ -576,7 +601,7 @@
         if (ticketsLoading) {
           ticketsLoading.hidden = true;
         }
-        renderTickets(tickets.tickets || []);
+        renderTickets(tickets.tickets || [], tickets.chain, tickets.wallet);
       })
       .catch((error) => {
         if (error.status === 401) {
