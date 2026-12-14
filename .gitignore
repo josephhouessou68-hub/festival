@@ -3,9 +3,12 @@ node_modules/
 .env.*
 *_files/
 *.zip
-ticket/wallet-py/
+web3/wallet-py/
 *wallets*.json
 *.keystore
 *wallets*.csv
-ticket/wallets_mdf26.*
+web3/wallets_mdf26.*
 fund/*.csv
+web3/wallets_mdf26.*
+web3/wallet-py/
+web3/madforbounce-hardhat/node_modules/

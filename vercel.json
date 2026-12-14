@@ -53,7 +53,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
-      "includeFiles": "{assets/fonts/Acme-Regular.ttf,assets/img/logo-ticket.png}"
+      "includeFiles": "{assets/fonts/Acme-Regular.ttf,assets/img/logo-ticket.png,web3/MadForBounceTicketing.json}"
     }
   },
   "headers": [
