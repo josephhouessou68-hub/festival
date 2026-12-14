@@ -489,3 +489,27 @@
   color: var(--blue);
   font-weight: 700;
 }
+
+.ticket-art {
+  margin: 0;
+}
+
+.ticket-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.ticket-art figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.ticket-art figcaption a {
+  font-weight: 700;
+  text-decoration: underline;
+}

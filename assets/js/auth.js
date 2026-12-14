@@ -456,6 +456,29 @@
       list.className = "ticket-list";
 
       tickets.forEach((ticket) => {
+        if (ticket.status === "paye") {
+          // Billet payé : on montre exactement le même design que sur la billetterie et dans l'e-mail.
+          const art = document.createElement("figure");
+          art.className = "ticket-art";
+          const picture = document.createElement("img");
+          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image`;
+          picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
+          picture.width = 1500;
+          picture.height = 500;
+          picture.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          const info = document.createElement("span");
+          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.quantite || 1} pass`;
+          const download = document.createElement("a");
+          download.href = picture.src;
+          download.download = `billet-${ticket.reference}.png`;
+          download.textContent = "Télécharger";
+          caption.append(info, download);
+          art.append(picture, caption);
+          list.appendChild(art);
+          return;
+        }
+
         const card = document.createElement("article");
         card.className = "ticket-card";
 
@@ -520,16 +543,6 @@
         serial.className = "ticket-serial";
         serial.textContent = ticket.reference;
         qr.append(image, qrLabel, serial);
-
-        if (ticket.status === "paye") {
-          const view = document.createElement("a");
-          view.className = "ticket-card__view";
-          view.href = `/api/tickets/${encodeURIComponent(ticket.id)}/image`;
-          view.target = "_blank";
-          view.rel = "noopener";
-          view.textContent = "Voir mon billet";
-          body.appendChild(view);
-        }
 
         card.append(body, qr);
         list.appendChild(card);
