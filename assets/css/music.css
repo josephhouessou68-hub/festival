@@ -30,7 +30,7 @@
   fill: currentColor;
 }
 
-.music-mute__off {
+.music-mute .music-mute__off {
   display: none;
 }
 
