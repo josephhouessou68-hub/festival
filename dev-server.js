@@ -103,7 +103,7 @@ function serveFile(req, res, filePath) {
   const headers = {
     "Content-Type": type,
     "Accept-Ranges": "bytes",
-    "Cache-Control": isHtml ? "no-cache" : "public, max-age=3600",
+    "Cache-Control": isHtml || NODE_ENV !== "production" ? "no-cache" : "public, max-age=3600",
     "X-Content-Type-Options": "nosniff",
   };
 

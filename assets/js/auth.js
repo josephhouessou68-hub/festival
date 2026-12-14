@@ -464,20 +464,34 @@
           badge.className = `ticket-art__status${ticket.status === "paye" ? " is-paid" : ""}`;
           badge.textContent = ticket.statusLabel || "";
           const picture = document.createElement("img");
-          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image`;
+          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=2`;
           picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
           picture.width = 1500;
           picture.height = 500;
           picture.loading = "lazy";
           const caption = document.createElement("figcaption");
-          const info = document.createElement("span");
-          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.quantite || 1} pass`;
-          caption.append(info);
+          const details = document.createElement("dl");
+          details.className = "ticket-art__details";
+          const addDetail = (label, value) => {
+            const wrap = document.createElement("div");
+            const term = document.createElement("dt");
+            term.textContent = label;
+            const desc = document.createElement("dd");
+            desc.textContent = value;
+            wrap.append(term, desc);
+            details.appendChild(wrap);
+          };
+          addDetail("Pass", ticket.type || "Pass festival");
+          addDetail("Référence", ticket.reference);
+          addDetail("Quantité", `${ticket.quantite || 1} pass`);
+          addDetail("Prix", ticket.price || "—");
+          addDetail("Date d'achat", formatDate(ticket.date));
+          caption.append(details);
           if (ticket.status === "paye") {
             const download = document.createElement("a");
             download.href = picture.src;
             download.download = `billet-${ticket.reference}.png`;
-            download.textContent = "Télécharger";
+            download.textContent = "Télécharger mon billet";
             caption.append(download);
           }
           art.append(badge, picture, caption);

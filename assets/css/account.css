@@ -531,3 +531,23 @@
   background: #0b6e6a;
   color: #fff;
 }
+
+.ticket-art__details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem 1rem;
+  width: 100%;
+  margin: 0;
+}
+
+.ticket-art__details dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.ticket-art__details dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+}
