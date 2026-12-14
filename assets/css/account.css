@@ -611,3 +611,15 @@
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }
+
+.ticket-art__nft {
+  width: 100%;
+  margin: 0;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.ticket-art__nft a {
+  font-weight: 700;
+  text-decoration: underline;
+}
