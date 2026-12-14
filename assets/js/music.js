@@ -1,8 +1,5 @@
 const TRACKS = [
-  { title: "Rema - Charm",                     src: "assets/audio/rema-charm.mp3",             start: 8,   end: 34  },
-  { title: "Wizkid ft. Tems - Essence",        src: "assets/audio/wizkid-essence.mp3",         start: 36,  end: 54  },
-  { title: "Asake - Peace Be Unto You (PBUY)", src: "assets/audio/asake-pbuy.mp3",             start: 34,  end: 51  },
-  { title: "Uncle Waffles - Tanzania",         src: "assets/audio/uncle-waffles-tanzania.mp3", start: 108, end: 138 }
+  { title: "Midnight Concrete", src: "assets/audio/midnight-concrete.mp3", start: 0, end: 169.5 }
 ];
 
 const MAX_VOLUME = 0.5;
