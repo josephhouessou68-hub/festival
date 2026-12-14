@@ -16,18 +16,6 @@
   100% { transform: scale(1); }
 }
 
-/* Barre de progression de lecture */
-.scroll-progress {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 2147483000;
-  height: 3px;
-  background: linear-gradient(90deg, #f4c63d, #ff5b37);
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-}
-
 /* Entrée du titre des pages */
 .page-hero .eyebrow,
 .page-hero h1,
@@ -248,9 +236,5 @@
   .pass-card__media img,
   .pass-tile__media img {
     transition: none;
-  }
-
-  .scroll-progress {
-    display: none;
   }
 }

@@ -1,14 +1,9 @@
-// Petites interactions : progression de lecture, retour en haut, décalage des apparitions,
+// Petites interactions : retour en haut, décalage des apparitions,
 // rebond du compte à rebours, inclinaison légère des billets. Rien si « moins de mouvement ».
 (function () {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Barre de progression + bouton retour en haut
-  const bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-
+  // Bouton retour en haut
   const toTop = document.createElement("button");
   toTop.type = "button";
   toTop.className = "to-top";
@@ -27,9 +22,6 @@
     ticking = true;
     window.requestAnimationFrame(() => {
       ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      bar.style.transform = `scaleX(${ratio})`;
       toTop.classList.toggle("is-shown", window.scrollY > 700);
     });
   };
