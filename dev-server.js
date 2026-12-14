@@ -222,14 +222,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// La base peut être injoignable (hors ligne, DNS) : on démarre quand même pour que les pages statiques restent testables.
 ensureSchema()
+  .catch((error) => {
+    console.error("⚠ PostgreSQL injoignable (compte, billets et paiement indisponibles) :", error.message);
+  })
   .then(() => {
     server.listen(PORT, HOST, () => {
       console.log(`Mad for Bounce — espace festivalier : http://localhost:${PORT}`);
       console.log(`Environnement : ${NODE_ENV}`);
     });
-  })
-  .catch((error) => {
-    console.error("Impossible de préparer PostgreSQL :", error.message);
-    process.exit(1);
   });
