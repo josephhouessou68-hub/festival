@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node dev-server.js",
     "dev": "node --watch dev-server.js",
-    "build": "node scripts/build-static.js"
+    "build": "node scripts/build-static.js",
+    "compile:erc1155": "node scripts/compile-erc1155.js"
   },
   "dependencies": {
     "@neon/config": "^1.14.0",
