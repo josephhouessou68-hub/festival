@@ -59,13 +59,12 @@ const muteButton = document.createElement("button");
 muteButton.type = "button";
 muteButton.className = "music-mute";
 muteButton.innerHTML = `
-  <svg class="music-mute__on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path>
-    <path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.3 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-  </svg>
-  <svg class="music-mute__off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path>
-    <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    <g class="music-mute__waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.3 6.6a7.6 7.6 0 0 1 0 10.8"></path>
+    </g>
+    <path class="music-mute__slash" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
   </svg>
 `;
 document.body.appendChild(muteButton);
