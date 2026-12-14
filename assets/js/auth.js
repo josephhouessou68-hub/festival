@@ -524,12 +524,16 @@
             const nft = document.createElement("p");
             nft.className = "ticket-art__nft";
             if (ticket.nftTokenId) {
-              const link = document.createElement("a");
-              link.href = `${chain.explorer}/token/${chain.contract}?a=${encodeURIComponent(ticket.nftTokenId)}`;
-              link.target = "_blank";
-              link.rel = "noopener";
-              link.textContent = `NFT #${ticket.nftTokenId} · voir sur la blockchain`;
-              nft.append(link);
+              if (chain.explorer && chain.contract) {
+                const link = document.createElement("a");
+                link.href = `${chain.explorer}/address/${chain.contract}`;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent = `NFT ${ticket.reference} · voir sur la blockchain`;
+                nft.append(link);
+              } else {
+                nft.textContent = `NFT ${ticket.reference}`;
+              }
               if (ticket.used) {
                 nft.append(document.createTextNode(" · utilisé"));
               }
