@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mad for Bounce 2026 — Festival afro-urbain à Cotonou</title>
+  <title>Mad for Bounce — première édition à Cotonou</title>
   <meta name="description" content="Mad for Bounce, le festival afro-urbain de Cotonou : afrobeats, amapiano, dancehall, sport et culture, du 21 au 23 août 2026 à Cotonou.">
   <meta name="theme-color" content="#0a0810">
-  <meta property="og:title" content="Mad for Bounce 2026 — Festival afro-urbain à Cotonou">
-  <meta property="og:description" content="Trois jours de musique, de sport et de culture à Cotonou. Line-up, pass et infos pratiques.">
+  <meta property="og:title" content="Mad for Bounce — première édition à Cotonou">
+  <meta property="og:description" content="Trois jours de musique, de sport et de culture à Cotonou. Line-up, pass et infos pratiques pour la première édition.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -41,7 +41,7 @@
           <ul class="nav-list">
             <li><a href="index.html" aria-current="page">Accueil</a></li>
             <li><a href="programme.html">Programme</a></li>
-            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="#passes">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
           </ul>
         </nav>
@@ -51,7 +51,7 @@
         <strong>Mad for Bounce</strong>
       </a>
       <div class="nav-side nav-side--right">
-        <a class="nav-cta" href="billetterie.html">Pass 2026</a>
+        <a class="nav-cta" href="#passes">Pass 2026</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
           <span></span>
           <span></span>
@@ -66,11 +66,11 @@
           <ul class="nav-overlay__list">
             <li><a href="index.html" aria-current="page">Accueil</a></li>
             <li><a href="programme.html">Programme</a></li>
-            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="#passes">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
           </ul>
         </div>
-        <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
+        <a class="btn btn--primary" href="#passes">Prendre mes pass</a>
         <div class="nav-overlay__meta">
           <p>21—23 août 2026<br>Cotonou, Bénin</p>
           <p><a href="mailto:contact@madforbounce.bj">contact@madforbounce.bj</a><br><a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener">Instagram</a></p>
@@ -102,10 +102,10 @@
         <div class="hero__meta">
           <span>21—23 août 2026</span>
           <span>Cotonou, Bénin</span>
-          <span>Édition 2026</span>
+          <span>Première édition</span>
         </div>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
+          <a class="btn btn--primary" href="#passes">Prendre mes pass</a>
           <a class="btn btn--ghost" href="programme.html">Voir le programme</a>
         </div>
         <div class="hero__countdown" data-countdown role="group" aria-label="Compte à rebours avant le festival">
@@ -173,67 +173,167 @@
       </div>
     </section>
 
-    <section class="passes" id="passes">
+    <section class="section" id="passes">
       <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Billetterie 2026</p>
-            <h2>Trois façons d'entrer dans le bounce.</h2>
-          </div>
-          <a class="btn btn--ghost" href="billetterie.html">Tous les pass</a>
+        <div class="section-head reveal">
+          <p class="eyebrow">Les pass</p>
+          <h2>Un pass pour chaque façon de vivre le festival.</h2>
+          <p class="lead">Tous les pass donnent accès aux scènes, au village, aux animations sport et culture. À toi de choisir ton rythme.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-tile">
-            <div class="pass-tile__media">
+          <article class="pass-card reveal">
+            <div class="pass-card__media">
               <img src="assets/img/pass-1.webp" alt="Ticket Standard Mad for Bounce 2026" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">1 jour</span>
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">Standard</p>
-                  <h3>1 jour</h3>
-                </div>
-                <p class="pass-tile__price">15 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Vendredi, samedi ou dimanche. Concerts, DJ sets, village et animations du jour.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Pré-réserver <span aria-hidden="true">↘</span></a>
-            </div>
+            <p class="pass-card__name">Standard</p>
+            <h2>1 jour</h2>
+            <p class="pass-card__price">15 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Vendredi, samedi ou dimanche.</p>
+            <ul class="check-list">
+              <li>Accès à toutes les scènes du jour</li>
+              <li>Village, food court et marché créatif</li>
+              <li>Animations sport &amp; culture</li>
+              <li>E-billet nominatif</li>
+            </ul>
+            <button class="btn btn--ghost btn--block" type="button" data-pass="Standard — 1 jour" data-price="15 000 FCFA">Pré-réserver</button>
           </article>
-          <article class="pass-tile">
-            <div class="pass-tile__media">
+          <article class="pass-card reveal">
+            <div class="pass-card__media">
               <img src="assets/img/pass-2.webp" alt="Ticket VIP Mad for Bounce 2026" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">VIP</span>
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">VIP</p>
-                  <h3>1 jour</h3>
-                </div>
-                <p class="pass-tile__price">25 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Accès 1 jour + entrée prioritaire, espace VIP et welcome drink.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Pré-réserver <span aria-hidden="true">↘</span></a>
-            </div>
+            <p class="pass-card__name">VIP</p>
+            <h2>1 jour</h2>
+            <p class="pass-card__price">25 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Le festival avec un accès privilégié.</p>
+            <ul class="check-list">
+              <li>Accès à toutes les scènes du jour</li>
+              <li>Espace VIP &amp; entrée prioritaire</li>
+              <li>Welcome drink</li>
+              <li>E-billet nominatif</li>
+            </ul>
+            <button class="btn btn--ghost btn--block" type="button" data-pass="VIP — 1 jour" data-price="25 000 FCFA">Pré-réserver</button>
           </article>
-          <article class="pass-tile">
-            <div class="pass-tile__media">
+          <article class="pass-card pass-card--featured reveal">
+            <span class="pass-card__badge">Le plus choisi</span>
+            <div class="pass-card__media">
               <img src="assets/img/pass-3.webp" alt="Ticket Pass 3 jours Mad for Bounce 2026" width="900" height="1125" loading="lazy">
-              <span class="pass-tile__tag">Le + choisi</span>
             </div>
-            <div class="pass-tile__body">
-              <div class="pass-tile__top">
-                <div>
-                  <p class="pass-tile__name">Pass 3 jours</p>
-                  <h3>3 jours</h3>
-                </div>
-                <p class="pass-tile__price">35 000<small>FCFA</small></p>
-              </div>
-              <p class="pass-tile__desc">Les trois jours du festival, sans rien manquer. Toutes les scènes et le village.</p>
-              <a class="pass-tile__link" href="billetterie.html#passes">Pré-réserver <span aria-hidden="true">↘</span></a>
+            <p class="pass-card__name">Pass 3 jours</p>
+            <h2>3 jours</h2>
+            <p class="pass-card__price">35 000 <small>FCFA</small></p>
+            <p class="pass-card__desc">Du vendredi au dimanche, sans rien manquer.</p>
+            <ul class="check-list">
+              <li>Accès 3 jours à toutes les scènes</li>
+              <li>Village, food court et marché créatif</li>
+              <li>Animations sport &amp; culture</li>
+              <li>E-billet nominatif</li>
+            </ul>
+            <button class="btn btn--primary btn--block" type="button" data-pass="Pass 3 jours" data-price="35 000 FCFA">Pré-réserver</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--surface" id="options">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Options</p>
+          <h2>Ajoute ce qu'il te faut.</h2>
+          <p class="lead">Les options seront précisées avant l’ouverture de la billetterie.</p>
+        </div>
+        <div class="option-grid">
+          <article class="option-card reveal">
+            <span class="option-card__icon" aria-hidden="true">V</span>
+            <div>
+              <h3>VIP Lounge</h3>
+              <p>Espace VIP, entrée prioritaire et welcome drink. Inclus avec le pass VIP.</p>
             </div>
           </article>
+          <article class="option-card reveal">
+            <span class="option-card__icon" aria-hidden="true">M</span>
+            <div>
+              <h3>Pack merch</h3>
+              <p>Une capsule limitée à découvrir sur place. Tarif communiqué prochainement.</p>
+            </div>
+          </article>
+          <article class="option-card reveal">
+            <span class="option-card__icon" aria-hidden="true">N</span>
+            <div>
+              <h3>Navette festival</h3>
+              <p>Navette depuis le centre-ville de Cotonou. Infos et tarifs à venir.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="section" id="comment-ca-marche">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pré-inscription</p>
+          <h2>Comment ça marche ?</h2>
+          <p class="lead">La billetterie officielle n'est pas encore ouverte. La pré-inscription te permet d'être alerté·e en priorité, sans paiement immédiat.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <h3>Pré-inscris-toi</h3>
+            <p>Choisis le pass qui t'intéresse et laisse-nous ton e-mail. Aucun paiement ne sera effectué.</p>
+          </article>
+          <article class="step reveal">
+            <h3>Reçois ton lien</h3>
+            <p>À l'ouverture de la billetterie, tu reçois un lien prioritaire pour finaliser ta commande.</p>
+          </article>
+          <article class="step reveal">
+            <h3>Choisis ton pass</h3>
+            <p>Tu sélectionnes ta journée ou ton pass 3 jours, tu paies en ligne et tu reçois ton e-billet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--surface" id="faq-billetterie">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Questions billetterie</p>
+          <h2>Tout savoir avant de réserver.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>La pré-inscription garantit-elle une place ?</summary>
+            <div class="faq-item__content">
+              <p>Non. La pré-inscription te donne accès à un lien prioritaire à l'ouverture de la billetterie, mais ne réserve pas de place. Les pass sont attribués dans l'ordre des commandes finalisées.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Quand la billetterie officielle ouvre-t-elle ?</summary>
+            <div class="faq-item__content">
+              <p>La date d'ouverture sera annoncée en priorité à la newsletter et aux personnes pré-inscrites. Elle sera également publiée sur nos réseaux sociaux.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Puis-je payer en plusieurs fois ?</summary>
+            <div class="faq-item__content">
+              <p>Le paiement en plusieurs fois sera proposé sur le Pass 3 jours et le pass VIP, selon les conditions du prestataire de paiement. Les détails seront précisés à l'ouverture.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Mon pass est-il nominatif ?</summary>
+            <div class="faq-item__content">
+              <p>Oui, chaque e-billet est nominatif. Pour transférer un pass à une autre personne, contacte <a href="mailto:billetterie@madforbounce.bj">billetterie@madforbounce.bj</a> avec ton numéro de commande.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Puis-je être remboursé·e ?</summary>
+            <div class="faq-item__content">
+              <p>Les conditions de remboursement seront précisées dans les conditions générales de vente à l'ouverture de la billetterie. En cas d'annulation totale du festival, les modalités seront communiquées aux acheteurs.</p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Les pass sont-ils accessibles aux personnes en situation de handicap ?</summary>
+            <div class="faq-item__content">
+              <p>Oui. Un tarif accompagnant et des places dédiées sont prévus. Écris-nous à <a href="mailto:accessibilite@madforbounce.bj">accessibilite@madforbounce.bj</a> pour préparer ta venue.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -253,51 +353,13 @@
           </div>
           <div class="cta-banner__actions">
             <a class="btn btn--primary" href="#newsletter">Être prévenu</a>
-            <a class="btn btn--ghost" href="billetterie.html">Voir les pass</a>
+            <a class="btn btn--ghost" href="#passes">Voir les pass</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section gallery-carousel">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Galerie</p>
-            <h2>Le bounce en images.</h2>
-          </div>
-        </div>
-        <div class="carousel carousel--gallery" data-carousel>
-          <div class="carousel__head">
-            <p class="eyebrow">Souvenirs des éditions passées</p>
-            <div class="carousel__controls">
-              <span class="carousel__count" data-carousel-count>01 / 04</span>
-              <button class="carousel__btn" type="button" data-carousel-prev aria-label="Image précédente">←</button>
-              <button class="carousel__btn" type="button" data-carousel-next aria-label="Image suivante">→</button>
-            </div>
-          </div>
-          <div class="carousel__track" data-carousel-track role="group" aria-label="Défilement de la galerie" tabindex="0">
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-1.webp" alt="Scène et public éclairés pendant un concert" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Scène principale</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-2.webp" alt="Moment de danse devant la scène principale" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Full Bounce</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/gallery-crowd.webp" alt="Public dense et coloré sous les lumières" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Cotonou</span></figcaption>
-            </figure>
-            <figure class="gallery-slide">
-              <img src="assets/img/hero.webp" alt="Ambiance nocturne du festival" width="1600" height="900" loading="lazy">
-              <figcaption><span>Édition 2025</span><span>Closing Day</span></figcaption>
-            </figure>
-          </div>
-          <div class="carousel__progress"><i></i></div>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="sponsors">
       <div class="container">
@@ -362,7 +424,7 @@
           <ul>
             <li><a href="programme.html">Programme</a></li>
             <li><a href="programme.html#line-up">Line-up</a></li>
-            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="#passes">Billetterie</a></li>
             <li><a href="index.html#newsletter">Newsletter</a></li>
           </ul>
         </div>
@@ -383,7 +445,7 @@
             <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
             <li><a href="mentions-legales.html#cookies">Cookies</a></li>
             <li><a href="mentions-legales.html#cgv">CGV</a></li>
-            <li><a href="billetterie.html#gerer">Gérer ma réservation</a></li>
+            <li><a href="#faq-billetterie">Gérer ma réservation</a></li>
           </ul>
         </div>
       </div>
@@ -392,11 +454,48 @@
         <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
-          <li><a href="billetterie.html#gerer">Billetterie</a></li>
+          <li><a href="#faq-billetterie">Billetterie</a></li>
         </ul>
       </div>
     </div>
   </footer>
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <form class="booking-dialog__form" id="booking-form">
+      <button class="booking-dialog__close" type="button" data-close-dialog aria-label="Fermer">&times;</button>
+      <p class="eyebrow">Pré-inscription</p>
+      <h2 id="booking-title">Réserver — <span data-pass-name>ton pass</span></h2>
+      <p>Aucun paiement maintenant. Nous t'enverrons le lien officiel dès l'ouverture de la billetterie.</p>
+      <div class="booking-summary" data-booking-summary>
+        <span>Pass</span>
+        <strong>À choisir</strong>
+      </div>
+      <input type="hidden" name="pass" id="booking-pass" value="">
+      <div class="form-grid">
+        <div class="field">
+          <label for="booking-prenom">Prénom</label>
+          <input id="booking-prenom" name="prenom" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="booking-nom">Nom</label>
+          <input id="booking-nom" name="nom" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="field field--full">
+          <label for="booking-email">E-mail</label>
+          <input id="booking-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field field--full">
+          <label for="booking-quantite">Nombre de pass</label>
+          <input id="booking-quantite" name="quantite" type="number" min="1" max="6" value="1" required>
+        </div>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" name="consentement" required>
+        <span>J'accepte de recevoir des informations sur la billetterie et d'être recontacté·e au sujet de ma pré-inscription.</span>
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Envoyer ma pré-inscription</button>
+      <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
   <script src="assets/js/hero-video.js" defer></script>
   <script src="assets/js/music.js" defer></script>
   <script src="assets/js/account-nav.js" defer></script>
