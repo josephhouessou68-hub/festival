@@ -2,55 +2,42 @@
   const path = window.location.pathname.replace(/\/+$/, "").replace(/\.html$/, "") || "/";
   const accountPages = ["/connexion", "/inscription", "/mon-compte", "/mot-de-passe-oublie"];
 
-  const footer = document.querySelector(".site-footer");
-  if (!footer) {
-    return;
-  }
+  const loggedInPath = "/mon-compte";
+  const loginPath = "/connexion";
 
-  const festivalList = footer.querySelector(".footer-col ul");
-  if (!festivalList) {
-    return;
-  }
-
-  if (!festivalList.querySelector('a[href="index.html"]')) {
+  function addAccountLink(list, className) {
+    if (!list || list.querySelector("[data-account-link]")) return null;
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = "index.html";
-    link.textContent = "Accueil";
+    link.href = loginPath;
+    link.dataset.accountLink = "true";
+    link.textContent = "Connexion";
+    if (className) link.className = className;
+    if (accountPages.includes(path)) link.setAttribute("aria-current", "page");
     item.appendChild(link);
-    festivalList.insertBefore(item, festivalList.firstChild);
+    list.appendChild(item);
+    return link;
   }
 
-  const accountItem = document.createElement("li");
-  const accountLink = document.createElement("a");
-  accountLink.href = "/connexion";
-  accountLink.dataset.accountLink = "true";
-  accountLink.textContent = "Connexion";
-  if (accountPages.includes(path)) {
-    accountLink.setAttribute("aria-current", "page");
-  }
-  accountItem.appendChild(accountLink);
-  festivalList.appendChild(accountItem);
+  const overlayList = document.querySelector(".nav-overlay__list");
+  const desktopList = document.querySelector(".nav-list");
+  const footerList = document.querySelector(".site-footer .footer-col ul");
 
-  footer.querySelectorAll("a[href]").forEach((link) => {
-    if (link.dataset.accountLink === "true") {
-      return;
-    }
-    const href = link.getAttribute("href");
-    if (!href || href.includes("#") || !/\.html$|^\//.test(href)) {
-      return;
-    }
-    const clean = href.replace(/^\.?\//, "/").replace(/\.html$/, "").replace(/\/+$/, "") || "/";
-    if (clean === path) {
-      link.setAttribute("aria-current", "page");
-    }
-  });
+  const links = [
+    addAccountLink(overlayList),
+    addAccountLink(desktopList),
+    addAccountLink(footerList),
+  ].filter(Boolean);
 
-  const setAccount = (user) => {
+  if (!links.length) return;
+
+  function setAccount(user) {
     const loggedIn = Boolean(user);
-    accountLink.href = loggedIn ? "/mon-compte" : "/connexion";
-    accountLink.textContent = loggedIn ? "Mon compte" : "Connexion";
-  };
+    links.forEach((link) => {
+      link.href = loggedIn ? loggedInPath : loginPath;
+      link.textContent = loggedIn ? "Mon compte" : "Connexion";
+    });
+  }
 
   fetch("/api/me", {
     headers: { Accept: "application/json" },
