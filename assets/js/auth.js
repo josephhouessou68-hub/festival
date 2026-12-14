@@ -442,7 +442,7 @@
         title.textContent = "Aucun billet pour le moment.";
         const text = document.createElement("p");
         text.textContent =
-          "Tes billets apparaîtront ici dès que ton paiement sera validé.";
+          "Tes billets apparaîtront ici dès ton achat. Le QR code s'active quand le paiement est validé.";
         const link = document.createElement("a");
         link.className = "btn btn--primary";
         link.href = "billetterie.html";
@@ -456,7 +456,7 @@
       list.className = "ticket-list";
 
       tickets.forEach((ticket) => {
-        // Seuls les billets payés sont listés, avec le même design que la billetterie et l'e-mail.
+        // Billets payés et achats en attente, avec le même design que la billetterie et l'e-mail.
         {
           const art = document.createElement("figure");
           art.className = "ticket-art";
@@ -468,12 +468,15 @@
           picture.loading = "lazy";
           const caption = document.createElement("figcaption");
           const info = document.createElement("span");
-          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.quantite || 1} pass`;
-          const download = document.createElement("a");
-          download.href = picture.src;
-          download.download = `billet-${ticket.reference}.png`;
-          download.textContent = "Télécharger";
-          caption.append(info, download);
+          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.statusLabel || ""}`;
+          caption.append(info);
+          if (ticket.status === "paye") {
+            const download = document.createElement("a");
+            download.href = picture.src;
+            download.download = `billet-${ticket.reference}.png`;
+            download.textContent = "Télécharger";
+            caption.append(download);
+          }
           art.append(picture, caption);
           list.appendChild(art);
         }
