@@ -70,40 +70,6 @@ muteButton.innerHTML = `
 `;
 document.body.appendChild(muteButton);
 
-const positionButton = () => {
-  const cta = document.querySelector(".nav-cta");
-  const toggle = document.querySelector(".nav-toggle");
-  const anchor = cta && cta.offsetParent !== null ? cta : (toggle && toggle.offsetParent !== null ? toggle : null);
-
-  if (!anchor) {
-    muteButton.style.left = "auto";
-    muteButton.style.right = "16px";
-    muteButton.style.top = "16px";
-    return;
-  }
-
-  const rect = anchor.getBoundingClientRect();
-  const size = muteButton.offsetWidth || 44;
-  const gap = 8;
-  const left = Math.max(8, rect.left - size - gap);
-  const top = Math.max(8, rect.top + (rect.height - size) / 2);
-
-  muteButton.style.left = `${left}px`;
-  muteButton.style.top = `${top}px`;
-  muteButton.style.right = "auto";
-};
-
-let positionFrame = 0;
-const schedulePosition = () => {
-  if (positionFrame) {
-    return;
-  }
-  positionFrame = window.requestAnimationFrame(() => {
-    positionFrame = 0;
-    positionButton();
-  });
-};
-
 const updateButton = () => {
   const isMuted = audio.muted;
 
@@ -417,10 +383,5 @@ document.addEventListener("visibilitychange", () => {
   updateButton();
 });
 
-window.addEventListener("resize", schedulePosition);
-window.addEventListener("orientationchange", schedulePosition);
-window.addEventListener("load", positionButton);
-
 armGesture();
 updateButton();
-positionButton();
