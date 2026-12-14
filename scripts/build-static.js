@@ -16,6 +16,12 @@ pages.forEach((page) => {
   fs.copyFileSync(path.join(root, page), path.join(out, page));
 });
 
+["robots.txt", "sitemap.xml"].forEach((file) => {
+  if (fs.existsSync(path.join(root, file))) {
+    fs.copyFileSync(path.join(root, file), path.join(out, file));
+  }
+});
+
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 
-console.log(`Build statique : ${pages.length} pages et le dossier assets copiés dans dist/.`);
+console.log(`Build statique : ${pages.length} pages, SEO et assets copiés dans dist/.`);
