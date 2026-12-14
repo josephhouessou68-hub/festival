@@ -1,7 +1,9 @@
 .music-mute {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: auto;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: auto;
   z-index: 2147483647;
   display: inline-flex;
   align-items: center;
