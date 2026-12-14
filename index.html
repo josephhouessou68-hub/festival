@@ -13,20 +13,21 @@
   <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
   <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261214">
   <link rel="stylesheet" href="assets/css/music.css?v=20261214">
   <link rel="stylesheet" href="assets/css/account.css?v=20261214c">
-  <link rel="stylesheet" href="assets/css/motion.css?v=2">
+  <link rel="stylesheet" href="assets/css/motion.css?v=3">
   <script>
     document.documentElement.classList.add("js");
     window.setTimeout(function () {
       var loader = document.querySelector(".loader");
       if (loader) loader.classList.add("is-done");
-    }, 3200);
+    }, 1500);
   </script>
-  <script src="assets/js/main.js?v=20261214" defer></script>
+  <script src="assets/js/main.js?v=20261214p" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -90,14 +91,14 @@
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="jungle jungle--left" aria-hidden="true">
-        <img class="jungle__leaf" src="assets/img/jungle/right-00_lUTa.webp" alt="" width="387" height="512">
-        <img class="jungle__leaf" src="assets/img/jungle/right-06_lUTa.webp" alt="" width="419" height="291">
-        <img class="jungle__leaf" src="assets/img/jungle/right-08_lUTa.webp" alt="" width="317" height="396">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-00_lUTa.webp" alt="" width="387" height="512">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-06_lUTa.webp" alt="" width="419" height="291">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-08_lUTa.webp" alt="" width="317" height="396">
       </div>
       <div class="jungle jungle--right" aria-hidden="true">
-        <img class="jungle__leaf" src="assets/img/jungle/right-03_lUTa.webp" alt="" width="280" height="408">
-        <img class="jungle__leaf" src="assets/img/jungle/right-05_lUTa.webp" alt="" width="300" height="257">
-        <img class="jungle__leaf" src="assets/img/jungle/right-15_lUTa.webp" alt="" width="282" height="362">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-03_lUTa.webp" alt="" width="280" height="408">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-05_lUTa.webp" alt="" width="300" height="257">
+        <img class="jungle__leaf" decoding="async" src="assets/img/jungle/right-15_lUTa.webp" alt="" width="282" height="362">
       </div>
       <div class="container hero__content">
         <p class="hero__kicker">3 jours · 3 scènes · Cotonou, Bénin</p>
@@ -367,6 +368,6 @@
   <script src="assets/js/hero-video.js" defer></script>
   <script src="assets/js/music.js?v=20261214" defer></script>
   <script src="assets/js/account-nav.js?v=20261214" defer></script>
-  <script src="assets/js/motion.js?v=2" defer></script>
+  <script src="assets/js/motion.js?v=3" defer></script>
 </body>
 </html>
