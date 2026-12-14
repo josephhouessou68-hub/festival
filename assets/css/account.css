@@ -513,3 +513,21 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+.ticket-art__status {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #f4c63d;
+  color: #0a0810;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticket-art__status.is-paid {
+  background: #0b6e6a;
+  color: #fff;
+}

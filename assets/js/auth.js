@@ -460,6 +460,9 @@
         {
           const art = document.createElement("figure");
           art.className = "ticket-art";
+          const badge = document.createElement("p");
+          badge.className = `ticket-art__status${ticket.status === "paye" ? " is-paid" : ""}`;
+          badge.textContent = ticket.statusLabel || "";
           const picture = document.createElement("img");
           picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image`;
           picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
@@ -468,7 +471,7 @@
           picture.loading = "lazy";
           const caption = document.createElement("figcaption");
           const info = document.createElement("span");
-          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.statusLabel || ""}`;
+          info.textContent = `${ticket.type || "Pass"} · ${ticket.reference} · ${ticket.quantite || 1} pass`;
           caption.append(info);
           if (ticket.status === "paye") {
             const download = document.createElement("a");
@@ -477,7 +480,7 @@
             download.textContent = "Télécharger";
             caption.append(download);
           }
-          art.append(picture, caption);
+          art.append(badge, picture, caption);
           list.appendChild(art);
         }
       });
