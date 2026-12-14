@@ -464,7 +464,7 @@
           badge.className = `ticket-art__status${ticket.status === "paye" ? " is-paid" : ""}`;
           badge.textContent = ticket.statusLabel || "";
           const picture = document.createElement("img");
-          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=2`;
+          picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=3`;
           picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
           picture.width = 1500;
           picture.height = 500;
@@ -482,10 +482,8 @@
             details.appendChild(wrap);
           };
           addDetail("Pass", ticket.type || "Pass festival");
-          addDetail("Référence", ticket.reference);
-          addDetail("Quantité", `${ticket.quantite || 1} pass`);
           addDetail("Prix", ticket.price || "—");
-          addDetail("Date d'achat", formatDate(ticket.date));
+          addDetail("Quantité", `${ticket.quantite || 1} pass`);
           caption.append(details);
           if (ticket.status === "paye") {
             const download = document.createElement("a");
