@@ -442,7 +442,7 @@
         title.textContent = "Aucun billet pour le moment.";
         const text = document.createElement("p");
         text.textContent =
-          "Tes billets apparaîtront ici dès ton achat, avec la même adresse e-mail.";
+          "Tes billets apparaîtront ici dès que ton paiement sera validé.";
         const link = document.createElement("a");
         link.className = "btn btn--primary";
         link.href = "billetterie.html";
@@ -456,8 +456,8 @@
       list.className = "ticket-list";
 
       tickets.forEach((ticket) => {
-        if (ticket.status === "paye") {
-          // Billet payé : on montre exactement le même design que sur la billetterie et dans l'e-mail.
+        // Seuls les billets payés sont listés, avec le même design que la billetterie et l'e-mail.
+        {
           const art = document.createElement("figure");
           art.className = "ticket-art";
           const picture = document.createElement("img");
@@ -476,76 +476,7 @@
           caption.append(info, download);
           art.append(picture, caption);
           list.appendChild(art);
-          return;
         }
-
-        const card = document.createElement("article");
-        card.className = "ticket-card";
-
-        const body = document.createElement("div");
-        body.className = "ticket-card__body";
-
-        const brand = document.createElement("p");
-        brand.className = "ticket-brand";
-        brand.append(document.createTextNode("Mad for "));
-        const brandAccent = document.createElement("em");
-        brandAccent.textContent = "Bounce";
-        brand.append(brandAccent);
-
-        const kicker = document.createElement("p");
-        kicker.className = "ticket-kicker";
-        kicker.textContent = "E-billet · 20—21 août 2027 · Cotonou";
-
-        const top = document.createElement("div");
-        top.className = "ticket-card__top";
-
-        const type = document.createElement("h4");
-        type.className = "ticket-card__type";
-        type.textContent = ticket.type || "Pass festival";
-
-        const status = document.createElement("span");
-        status.className = "ticket-status";
-        status.textContent = ticket.statusLabel || "En attente de paiement";
-
-        top.append(type, status);
-
-        const meta = document.createElement("dl");
-        meta.className = "ticket-meta";
-
-        const addMeta = (label, value) => {
-          const group = document.createElement("div");
-          const dt = document.createElement("dt");
-          dt.textContent = label;
-          const dd = document.createElement("dd");
-          dd.textContent = value;
-          group.append(dt, dd);
-          meta.appendChild(group);
-        };
-
-        addMeta("Date d'achat", formatDate(ticket.date));
-        addMeta("Référence", ticket.reference);
-        addMeta("Quantité", `${ticket.quantite || 1} pass`);
-        addMeta("Prix", ticket.price || "—");
-
-        body.append(brand, kicker, top, meta);
-
-        const qr = document.createElement("div");
-        qr.className = "ticket-qr";
-        const image = document.createElement("img");
-        image.src = `/api/tickets/${encodeURIComponent(ticket.id)}/qr`;
-        image.alt = `QR code du billet ${ticket.reference}`;
-        image.loading = "lazy";
-        image.width = 120;
-        image.height = 120;
-        const qrLabel = document.createElement("span");
-        qrLabel.textContent = "E-billet";
-        const serial = document.createElement("p");
-        serial.className = "ticket-serial";
-        serial.textContent = ticket.reference;
-        qr.append(image, qrLabel, serial);
-
-        card.append(body, qr);
-        list.appendChild(card);
       });
 
       ticketsRoot.appendChild(list);
