@@ -1,9 +1,7 @@
 .music-mute {
   position: fixed;
-  top: auto;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: auto;
+  top: 16px;
+  right: 16px;
   z-index: 2147483647;
   display: inline-flex;
   align-items: center;
@@ -32,15 +30,15 @@
   fill: currentColor;
 }
 
-.music-mute__off {
+.music-mute__slash {
   display: none;
 }
 
-.music-mute.is-muted .music-mute__on {
+.music-mute.is-muted .music-mute__waves {
   display: none;
 }
 
-.music-mute.is-muted .music-mute__off {
+.music-mute.is-muted .music-mute__slash {
   display: block;
 }
 
