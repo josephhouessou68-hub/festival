@@ -426,6 +426,41 @@
       }).format(date);
     };
 
+    let ticketViewer = null;
+    const openTicketViewer = (src, alt) => {
+      if (!ticketViewer) {
+        ticketViewer = document.createElement("dialog");
+        ticketViewer.className = "ticket-viewer";
+        ticketViewer.setAttribute("aria-label", "Billet en entier");
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "ticket-viewer__close";
+        close.setAttribute("aria-label", "Fermer");
+        close.textContent = "×";
+        const stage = document.createElement("div");
+        stage.className = "ticket-viewer__stage";
+        const big = document.createElement("img");
+        big.className = "ticket-viewer__img";
+        stage.appendChild(big);
+        ticketViewer.append(close, stage);
+        close.addEventListener("click", () => ticketViewer.close());
+        ticketViewer.addEventListener("click", (event) => {
+          if (event.target === ticketViewer || event.target === stage) {
+            ticketViewer.close();
+          }
+        });
+        document.body.appendChild(ticketViewer);
+      }
+      const big = ticketViewer.querySelector(".ticket-viewer__img");
+      big.src = src;
+      big.alt = alt;
+      if (typeof ticketViewer.showModal === "function") {
+        ticketViewer.showModal();
+      } else {
+        ticketViewer.setAttribute("open", "");
+      }
+    };
+
     const renderTickets = (tickets) => {
       if (!ticketsRoot) {
         return;
@@ -492,6 +527,16 @@
             download.textContent = "Télécharger mon billet";
             caption.append(download);
           }
+          picture.tabIndex = 0;
+          picture.setAttribute("role", "button");
+          picture.title = "Toucher pour voir le billet en entier";
+          picture.addEventListener("click", () => openTicketViewer(picture.src, picture.alt));
+          picture.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openTicketViewer(picture.src, picture.alt);
+            }
+          });
           art.append(badge, picture, caption);
           list.appendChild(art);
         }
