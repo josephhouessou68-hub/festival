@@ -69,10 +69,16 @@ muteButton.innerHTML = `
 `;
 document.body.appendChild(muteButton);
 
+const iconWaves = muteButton.querySelector(".music-mute__waves");
+const iconSlash = muteButton.querySelector(".music-mute__slash");
+
 const updateButton = () => {
   const isMuted = audio.muted;
 
   muteButton.classList.toggle("is-muted", isMuted);
+  // Une seule icône à la fois : ondes sonores (son actif) ou barre (muet).
+  iconWaves.style.display = isMuted ? "none" : "";
+  iconSlash.style.display = isMuted ? "block" : "none";
   muteButton.setAttribute("aria-pressed", isMuted ? "true" : "false");
   muteButton.setAttribute("aria-label", isMuted ? "Activer le son" : "Couper le son");
 };
