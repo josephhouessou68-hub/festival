@@ -7,17 +7,20 @@
   <meta name="description" content="Crée ton compte festivalier Mad for Bounce pour retrouver tes informations et tes billets.">
   <meta name="theme-color" content="#0a0810">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/account.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261214c">
+  <link rel="stylesheet" href="assets/css/motion.css?v=2">
   <script>
     document.documentElement.classList.add("js");
   </script>
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/auth.js" defer></script>
-  <script src="assets/js/account-nav.js" defer></script>
+  <script src="assets/js/main.js?v=20261214" defer></script>
+  <script src="assets/js/auth.js?v=20261214c" defer></script>
+  <script src="assets/js/account-nav.js?v=20261214" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -31,15 +34,15 @@
             <li><a href="programme.html">Programme</a></li>
             <li><a href="billetterie.html">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
           </ul>
         </nav>
       </div>
       <a class="brand" href="index.html">
-        <span>Festival afro-urbain</span>
-        <strong>Mad for Bounce</strong>
+        <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
       </a>
       <div class="nav-side nav-side--right">
-        <a class="nav-cta" href="billetterie.html">Pass 2026</a>
+        <a class="nav-cta" href="billetterie.html">Pass 2027</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
           <span></span>
           <span></span>
@@ -56,12 +59,13 @@
             <li><a href="programme.html">Programme</a></li>
             <li><a href="billetterie.html">Billetterie</a></li>
             <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
           </ul>
         </div>
         <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
         <div class="nav-overlay__meta">
-          <p>21—23 août 2026<br>Cotonou, Bénin</p>
-          <p><a href="mailto:contact@madforbounce.bj">contact@madforbounce.bj</a><br><a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener">Instagram</a></p>
+          <p>21 août 2027<br>Cotonou, Bénin</p>
+          <p><a href="mailto:contact@madforbounce.xyz">contact@madforbounce.xyz</a><br><a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener">Instagram</a></p>
         </div>
       </div>
     </div>
@@ -74,7 +78,7 @@
         <h1>Inscription<span class="text-lime">.</span></h1>
         <p class="lead">Crée ton compte pour retrouver tes billets, tes références et toutes tes informations festivalier au même endroit.</p>
         <div class="page-hero__meta">
-          <span>21—23 août 2026</span>
+          <span>21 août 2027</span>
           <span>Cotonou, Bénin</span>
           <span>Gratuit et sécurisé</span>
         </div>
@@ -86,7 +90,7 @@
         <div class="auth-card">
           <p class="eyebrow">Nouveau festivalier ?</p>
           <h2>Crée ton compte.</h2>
-          <p class="auth-card__intro">Utilise la même adresse e-mail que pour ta pré-inscription afin de retrouver automatiquement tes billets.</p>
+          <p class="auth-card__intro">Utilise la même adresse e-mail que pour ta achat de billet afin de retrouver automatiquement tes billets.</p>
 
           <form data-register-form novalidate>
             <div class="form-grid">
@@ -125,6 +129,18 @@
             <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
           </form>
 
+          <form data-verify-form novalidate hidden>
+            <p class="auth-card__intro" data-verify-intro>Nous venons de t'envoyer un code à 6 chiffres par e-mail. Il est valable 10 minutes.</p>
+            <div class="field">
+              <label for="verify-code">Code reçu par e-mail</label>
+              <input id="verify-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required aria-describedby="verify-code-error">
+              <p class="field__error" id="verify-code-error" data-error-for="code"></p>
+            </div>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Valider mon e-mail</button>
+            <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
+            <button class="btn btn--ghost btn--block" type="button" data-resend-code>Renvoyer le code</button>
+          </form>
+
           <div class="auth-alt">
             <span>Déjà un compte ? <a href="/connexion">Se connecter</a></span>
           </div>
@@ -149,7 +165,7 @@
     <div class="container">
       <div class="footer-cta">
         <div>
-          <p class="eyebrow">Rendez-vous en 2026</p>
+          <p class="eyebrow">Rendez-vous en 2027</p>
           <h2>On se retrouve<br><span>dans le bounce.</span></h2>
         </div>
         <form class="newsletter-form" data-newsletter>
@@ -162,12 +178,11 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <span>Festival afro-urbain</span>
-            <strong>Mad for Bounce</strong>
+            <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
           </a>
-          <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, du 21 au 23 août 2026 à Cotonou.</p>
+          <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, le 21 août 2027 à Cotonou.</p>
           <div class="socials">
-            <a href="https://instagram.com/madforbounce.bj" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
+            <a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
             <a href="https://www.tiktok.com/@madforbounce.bj" target="_blank" rel="noopener" aria-label="TT — TikTok">TT</a>
             <a href="https://www.youtube.com/@madforbounce" target="_blank" rel="noopener" aria-label="YT — YouTube">YT</a>
           </div>
@@ -212,5 +227,6 @@
       </div>
     </div>
   </footer>
+  <script src="assets/js/motion.js?v=2" defer></script>
 </body>
 </html>

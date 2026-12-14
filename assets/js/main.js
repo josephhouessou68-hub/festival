@@ -104,7 +104,7 @@ if (navToggle && primaryNav) {
 const pad = (value) => String(value).padStart(2, "0");
 
 document.querySelectorAll("[data-countdown]").forEach((countdown) => {
-  const targetValue = countdown.dataset.countdown || "2026-08-21T18:00:00+01:00";
+  const targetValue = countdown.dataset.countdown || "2027-08-21T18:00:00+01:00";
   const target = new Date(targetValue).getTime();
 
   if (Number.isNaN(target)) {
@@ -289,38 +289,41 @@ if (bookingDialog) {
     }
   });
 
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  const payButton = bookingDialog.querySelector("#booking-pay");
 
+  if (bookingForm && payButton) {
+    payButton.addEventListener("click", async () => {
       if (!bookingForm.checkValidity()) {
         bookingForm.reportValidity();
         return;
       }
 
-      let reference = `MFB-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
       const data = Object.fromEntries(new FormData(bookingForm).entries());
-
-      try {
-        const saved = JSON.parse(window.localStorage.getItem("mfb-preinscriptions") || "[]");
-        saved.push({ ...data, reference, date: new Date().toISOString() });
-        window.localStorage.setItem("mfb-preinscriptions", JSON.stringify(saved));
-      } catch (error) {
-        console.info("Stockage local indisponible.");
+      const passParts = String(data.pass || "").split(" — ");
+      if (passParts.length > 1) {
+        passParts.pop();
       }
+      const passType = passParts.join(" — ");
 
-      let attachedNote = "";
+      const showMessage = (text, isError) => {
+        if (!bookingMessage) {
+          return;
+        }
+        bookingMessage.textContent = text;
+        bookingMessage.classList.toggle("is-error", Boolean(isError));
+        bookingMessage.classList.toggle("is-success", !isError);
+      };
+
+      payButton.disabled = true;
+      showMessage("Redirection vers le paiement sécurisé…", false);
+
       try {
-        const passParts = String(data.pass || "").split(" — ");
-        const passPrice = passParts.length > 1 ? passParts.pop() : "";
-        const passType = passParts.join(" — ") || data.pass;
-        const response = await fetch("/api/tickets/preinscription", {
+        const response = await fetch("/api/pay/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           credentials: "same-origin",
           body: JSON.stringify({
-            pass: passType || data.pass,
-            price: passPrice || "",
+            pass: passType,
             prenom: data.prenom,
             nom: data.nom,
             email: data.email,
@@ -328,29 +331,15 @@ if (bookingDialog) {
           }),
         });
         const payload = await response.json().catch(() => ({}));
-        if (response.ok && payload.ticket) {
-          reference = payload.ticket.reference;
-          attachedNote = payload.attached
-            ? " Elle est rattachée à ton compte festivalier."
-            : " Crée ton compte avec cet e-mail pour la retrouver dans ton espace.";
+        if (response.ok && payload.checkoutUrl) {
+          window.location.assign(payload.checkoutUrl);
+          return;
         }
+        showMessage(payload.error || "Le paiement est momentanément indisponible. Réessaie dans un instant.", true);
       } catch (error) {
-        console.info("Pré-inscription enregistrée localement uniquement.");
+        showMessage("Connexion impossible. Vérifie ton réseau et réessaie.", true);
       }
-
-      if (bookingMessage) {
-        bookingMessage.textContent = `Merci ${data.prenom} ! Ta pré-inscription ${reference} est enregistrée.${attachedNote} Nous t'écrirons à ${data.email}.`;
-        bookingMessage.classList.remove("is-error");
-        bookingMessage.classList.add("is-success");
-      }
-
-      bookingForm
-        .querySelectorAll('input[type="text"], input[type="email"], input[type="number"]')
-        .forEach((input) => {
-          if (input.name !== "pass") {
-            input.value = "";
-          }
-        });
+      payButton.disabled = false;
     });
   }
 }

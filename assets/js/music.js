@@ -70,6 +70,9 @@ muteButton.innerHTML = `
 `;
 document.body.appendChild(muteButton);
 
+const iconOn = muteButton.querySelector(".music-mute__on");
+const iconOff = muteButton.querySelector(".music-mute__off");
+
 const positionButton = () => {
   const cta = document.querySelector(".nav-cta");
   const toggle = document.querySelector(".nav-toggle");
@@ -108,6 +111,9 @@ const updateButton = () => {
   const isMuted = audio.muted;
 
   muteButton.classList.toggle("is-muted", isMuted);
+  // Une seule icône à la fois : haut-parleur avec ondes (son actif) ou haut-parleur barré (muet).
+  iconOn.style.display = isMuted ? "none" : "block";
+  iconOff.style.display = isMuted ? "block" : "none";
   muteButton.setAttribute("aria-pressed", isMuted ? "true" : "false");
   muteButton.setAttribute("aria-label", isMuted ? "Activer le son" : "Couper le son");
 };
