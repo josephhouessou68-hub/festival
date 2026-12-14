@@ -63,11 +63,16 @@ contract MadForBounceTicketing is ERC1155, Ownable2Step, EIP712 {
     mapping(address => WristbandInfo) public wristbands;
     mapping(bytes32 => address) public serialToAddress;
     mapping(address => ScanLog[]) private scanHistory;
+    struct TicketRecord { string serialNumber; address owner; uint256 tierId; bool isRegistered; bool isBlocked; uint256 scanCount; uint256 lastScanTime; string lastGateId; }
+    mapping(bytes32 => TicketRecord) private ticketsBySerial;
+    mapping(bytes32 => ScanLog[]) private scanHistoryBySerial;
     mapping(address => uint256) public nonces;
     mapping(address => bool) public authorizedScanners;
 
     event TierCreated(uint256 indexed tierId, string name, uint256 maxSupply, bool isTransferable);
     event WristbandMinted(address indexed wristbandAddress, string serialNumber, uint256 indexed tierId);
+    event TicketScanned(address indexed wallet, bytes32 indexed serialHash, string serialNumber, uint256 indexed tierId, string gateId, uint256 totalScans, uint256 timestamp);
+    event TicketStatusChanged(bytes32 indexed serialHash, bool isBlocked);
     event WristbandScanned(
         address indexed wristbandAddress,
         string serialNumber,
@@ -190,21 +195,16 @@ contract MadForBounceTicketing is ERC1155, Ownable2Step, EIP712 {
             require(tier.minted < tier.maxSupply, "Stock categorie depasse");
             require(wb != address(0), "Adresse invalide");
             require(wb.code.length == 0, "Le bracelet doit etre un EOA");
-            require(!wristbands[wb].isRegistered, "Wallet deja enregistre");
             require(serialToAddress[serialHash] == address(0), "Serial deja utilise");
 
             tier.minted += 1;
-            wristbands[wb] = WristbandInfo({
-                serialNumber: serial,
-                tierId: tierId,
-                isRegistered: true,
-                isBlocked: false,
-                scanCount: 0,
-                lastScanTime: 0,
-                lastGateId: ""
-            });
+            if (!wristbands[wb].isRegistered) {
+                wristbands[wb] = WristbandInfo({ serialNumber: serial, tierId: tierId, isRegistered: true,
+                    isBlocked: false, scanCount: 0, lastScanTime: 0, lastGateId: "" });
+            }
+            ticketsBySerial[serialHash] = TicketRecord({ serialNumber: serial, owner: wb, tierId: tierId,
+                isRegistered: true, isBlocked: false, scanCount: 0, lastScanTime: 0, lastGateId: "" });
             serialToAddress[serialHash] = wb;
-
             _mint(wb, tierId, 1, "");
             emit WristbandMinted(wb, serial, tierId);
         }
@@ -304,6 +304,44 @@ contract MadForBounceTicketing is ERC1155, Ownable2Step, EIP712 {
         );
 
         return wb.scanCount;
+    }
+
+    function scanTicketBySerial(string calldata serial, uint256 requiredTierId, string calldata gateId,
+        uint256 deadline, bytes calldata signature) external onlyScanner onlyDuringValidWindow returns (uint256) {
+        require(block.timestamp <= deadline, "Signature expiree");
+        uint256 gateLen = bytes(gateId).length;
+        require(gateLen > 0 && gateLen <= MAX_GATE_ID_LENGTH, "gateId invalide");
+        bytes32 serialHash = keccak256(bytes(serial));
+        TicketRecord storage ticket = ticketsBySerial[serialHash];
+        require(ticket.isRegistered, "Billet inconnu");
+        require(!ticket.isBlocked, "Billet bloque");
+        require(balanceOf(ticket.owner, ticket.tierId) >= 1, "Aucun billet ERC1155");
+        if (ticket.tierId != TIER_STAFF) require(ticket.tierId == requiredTierId, "Zone non autorisee");
+        if (antiPassbackCooldown > 0 && ticket.scanCount > 0 &&
+            keccak256(bytes(ticket.lastGateId)) == keccak256(bytes(gateId))) {
+            require(block.timestamp >= ticket.lastScanTime + antiPassbackCooldown, "Scan trop rapide a la meme porte");
+        }
+        _consumeSignature(ticket.owner, gateId, deadline, signature);
+        ticket.scanCount += 1; ticket.lastScanTime = block.timestamp; ticket.lastGateId = gateId;
+        scanHistoryBySerial[serialHash].push(ScanLog({timestamp: block.timestamp, gateId: gateId, scanner: msg.sender}));
+        emit TicketScanned(ticket.owner, serialHash, ticket.serialNumber, ticket.tierId, gateId, ticket.scanCount, block.timestamp);
+        return ticket.scanCount;
+    }
+
+    function getTicketBySerial(string calldata serial)
+        external view returns (TicketRecord memory info, ScanLog[] memory logs, bool currentlyValid) {
+        bytes32 serialHash = keccak256(bytes(serial));
+        info = ticketsBySerial[serialHash];
+        require(info.isRegistered, "Serial introuvable");
+        logs = scanHistoryBySerial[serialHash];
+        currentlyValid = isFestivalActive() && !info.isBlocked && balanceOf(info.owner, info.tierId) >= 1;
+    }
+
+    function setTicketBlocked(string calldata serial, bool blocked) external onlyOwner {
+        bytes32 serialHash = keccak256(bytes(serial));
+        require(ticketsBySerial[serialHash].isRegistered, "Billet inconnu");
+        ticketsBySerial[serialHash].isBlocked = blocked;
+        emit TicketStatusChanged(serialHash, blocked);
     }
 
     // ------------------------------------------------------------------
