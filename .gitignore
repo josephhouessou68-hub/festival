@@ -12,3 +12,4 @@ fund/*.csv
 web3/wallets_mdf26.*
 web3/wallet-py/
 web3/madforbounce-hardhat/node_modules/
+dist/
