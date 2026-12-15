@@ -1,0 +1,332 @@
+/* Petites animations et interactions — additif, désactivé si l'utilisateur préfère moins de mouvement. */
+
+@keyframes mfb-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mfb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mfb-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+/* Entrée du titre des pages */
+.page-hero .eyebrow,
+.page-hero h1,
+.page-hero .lead,
+.page-hero__meta,
+.page-hero .hero__actions {
+  animation: mfb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.page-hero h1 { animation-delay: 0.08s; }
+.page-hero .lead { animation-delay: 0.16s; }
+.page-hero__meta { animation-delay: 0.24s; }
+.page-hero .hero__actions { animation-delay: 0.32s; }
+
+/* Boutons : appui + reflet */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* Liens de navigation : soulignement qui se dessine */
+.nav-list a {
+  position: relative;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-list a:hover::after,
+.nav-list a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Menu plein écran : les liens arrivent l'un après l'autre */
+.nav-overlay.is-open .nav-overlay__list li,
+.nav-overlay.is-open .nav-overlay__inner > * + * {
+  animation: mfb-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.nav-overlay.is-open .nav-overlay__list li:nth-child(1) { animation-delay: 0.05s; }
+.nav-overlay.is-open .nav-overlay__list li:nth-child(2) { animation-delay: 0.1s; }
+.nav-overlay.is-open .nav-overlay__list li:nth-child(3) { animation-delay: 0.15s; }
+.nav-overlay.is-open .nav-overlay__list li:nth-child(4) { animation-delay: 0.2s; }
+.nav-overlay.is-open .nav-overlay__list li:nth-child(5) { animation-delay: 0.25s; }
+.nav-overlay.is-open .nav-overlay__inner > * + * { animation-delay: 0.3s; }
+
+.nav-overlay__list a:hover {
+  padding-left: 0.4rem;
+}
+
+.nav-overlay__list a {
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+/* Cartes : ombre douce et image qui réagit (sans toucher à l'animation d'apparition) */
+.pass-card,
+.pass-tile,
+.info-card,
+.option-card,
+.step,
+.contact-card {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .pass-card:hover,
+  .pass-tile:hover,
+  .info-card:hover,
+  .option-card:hover,
+  .step:hover {
+    box-shadow: 0 14px 30px rgba(10, 8, 16, 0.16);
+  }
+
+  .pass-card__media img,
+  .pass-tile__media img {
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+  }
+
+  .pass-card:hover .pass-card__media img,
+  .pass-tile:hover .pass-tile__media img {
+    transform: scale(1.04);
+  }
+
+  .link-arrow span,
+  .pass-tile__link span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .link-arrow:hover span,
+  .pass-tile__link:hover span {
+    transform: translate(3px, 3px);
+  }
+}
+
+/* Compte à rebours : petit rebond quand un chiffre change */
+.countdown__value.is-tick {
+  animation: mfb-pop 0.35s ease;
+}
+
+/* Formulaires : halo au focus */
+.field input,
+.field select,
+.field textarea {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(244, 198, 61, 0.55);
+}
+
+/* FAQ : le contenu apparaît en douceur */
+.faq-item[open] .faq-item__content {
+  animation: mfb-fade 0.35s ease both;
+}
+
+/* Visionneuse de billet */
+.ticket-viewer[open] {
+  animation: mfb-fade 0.25s ease both;
+}
+
+.ticket-viewer[open] .ticket-viewer__img {
+  animation: mfb-fade 0.4s 0.05s ease both;
+}
+
+.ticket-art__status {
+  animation: mfb-fade 0.5s ease both;
+}
+
+/* Bouton retour en haut */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4c63d;
+  color: #0a0810;
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.to-top.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.to-top:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero .eyebrow,
+  .page-hero h1,
+  .page-hero .lead,
+  .page-hero__meta,
+  .page-hero .hero__actions,
+  .nav-overlay.is-open .nav-overlay__list li,
+  .nav-overlay.is-open .nav-overlay__inner > * + *,
+  .countdown__value.is-tick,
+  .faq-item[open] .faq-item__content,
+  .ticket-viewer[open],
+  .ticket-viewer[open] .ticket-viewer__img,
+  .ticket-art__status {
+    animation: none;
+  }
+
+  .btn::after,
+  .nav-list a::after,
+  .to-top,
+  .pass-card__media img,
+  .pass-tile__media img {
+    transition: none;
+  }
+}
+
+/* ---- Animations supplémentaires ---- */
+
+@keyframes mfb-sway {
+  from { rotate: -2.2deg; }
+  to { rotate: 2.2deg; }
+}
+
+@keyframes mfb-title {
+  from { opacity: 0; transform: translateY(26px) scale(0.98); letter-spacing: 0.04em; }
+  to { opacity: 1; transform: none; letter-spacing: inherit; }
+}
+
+/* Accueil : entrée du héros en cascade */
+.hero__kicker { animation: mfb-rise 0.7s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__title { animation: mfb-title 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__sub { animation: mfb-rise 0.7s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__meta { animation: mfb-rise 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__actions { animation: mfb-rise 0.7s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__countdown { animation: mfb-rise 0.7s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Feuilles du héros : léger balancement */
+.jungle__leaf {
+  transform-origin: 50% 100%;
+  animation: mfb-sway 5s ease-in-out infinite alternate;
+}
+
+.jungle__leaf:nth-child(2) { animation-duration: 6.5s; animation-delay: -1.5s; }
+.jungle__leaf:nth-child(3) { animation-duration: 5.5s; animation-delay: -3s; }
+
+/* Listes d'avantages : les lignes arrivent une à une */
+.reveal.is-visible .check-list li {
+  animation: mfb-rise 0.5s both;
+}
+
+.reveal.is-visible .check-list li:nth-child(1) { animation-delay: 0.15s; }
+.reveal.is-visible .check-list li:nth-child(2) { animation-delay: 0.25s; }
+.reveal.is-visible .check-list li:nth-child(3) { animation-delay: 0.35s; }
+.reveal.is-visible .check-list li:nth-child(4) { animation-delay: 0.45s; }
+
+/* Billets : reflet qui traverse l'image au survol */
+.pass-card__media::after,
+.pass-tile__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .pass-card:hover .pass-card__media::after,
+  .pass-tile:hover .pass-tile__media::after {
+    transform: translateX(130%);
+    transition: transform 0.9s ease;
+  }
+}
+
+/* Chargement des boutons de paiement */
+.btn[disabled]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: 0.2rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mfb-spin 0.7s linear infinite;
+}
+
+@keyframes mfb-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__kicker,
+  .hero__title,
+  .hero__sub,
+  .hero__meta,
+  .hero__actions,
+  .hero__countdown,
+  .jungle__leaf,
+  .reveal.is-visible .check-list li {
+    animation: none;
+  }
+
+  .pass-card__media::after,
+  .pass-tile__media::after {
+    display: none;
+  }
+}

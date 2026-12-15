@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mot de passe oublié — Mad for Bounce</title>
+  <meta name="description" content="Réinitialise ton mot de passe pour accéder à ton espace festivalier Mad for Bounce.">
+  <meta name="theme-color" content="#0a0810">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/fonts/FunnelDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261214n">
+  <link rel="stylesheet" href="assets/css/motion.css?v=3">
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <script src="assets/js/main.js?v=20261215a" defer></script>
+  <script src="assets/js/auth.js?v=20261215a" defer></script>
+  <script src="assets/js/account-nav.js?v=20261214" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header site-header--solid">
+    <div class="container nav-bar">
+      <div class="nav-side nav-side--left">
+        <nav aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
+      </a>
+      <div class="nav-side nav-side--right">
+        <a class="nav-cta" href="billetterie.html">Pass 2027</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-overlay" id="primary-nav">
+      <div class="nav-overlay__inner">
+        <div>
+          <p class="nav-overlay__eyebrow">Menu</p>
+          <ul class="nav-overlay__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="connexion.html" data-account-nav>Connexion</a></li>
+          </ul>
+        </div>
+        <a class="btn btn--primary" href="billetterie.html">Prendre mes pass</a>
+        <div class="nav-overlay__meta">
+          <p>20 &amp; 21 août 2027<br>Cotonou, Bénin</p>
+          <p><a href="mailto:contact@madforbounce.xyz">contact@madforbounce.xyz</a><br><a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener">Instagram</a></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Espace festivalier</p>
+        <h1>Mot de passe<br><span class="text-orange">oublié.</span></h1>
+        <p class="lead">Pas de panique. Indique ton adresse e-mail et nous t'enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.</p>
+        <div class="page-hero__meta">
+          <span>20 &amp; 21 août 2027</span>
+          <span>Cotonou, Bénin</span>
+          <span>Accès sécurisé</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-layout">
+        <div class="auth-card">
+          <p class="eyebrow">Réinitialisation</p>
+          <h2>Retrouve ton accès.</h2>
+          <p class="auth-card__intro">Le code reçu par e-mail est valable 10 minutes. Pense à vérifier tes spams si tu ne reçois rien.</p>
+
+          <form data-forgot-form novalidate>
+            <div class="field">
+              <label for="forgot-email">E-mail du compte</label>
+              <input id="forgot-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="forgot-email-error">
+              <p class="field__error" id="forgot-email-error" data-error-for="email"></p>
+            </div>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Recevoir mon code</button>
+            <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
+          </form>
+
+          <form data-reset-form novalidate hidden>
+            <div class="field">
+              <label for="reset-code">Code reçu par e-mail</label>
+              <input id="reset-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required aria-describedby="reset-code-error">
+              <p class="field__error" id="reset-code-error" data-error-for="code"></p>
+            </div>
+            <div class="field">
+              <label for="reset-password">Nouveau mot de passe</label>
+              <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-error">
+              <p class="field__error" id="reset-password-error" data-error-for="password"></p>
+            </div>
+            <div class="field">
+              <label for="reset-password-confirm">Confirmation</label>
+              <input id="reset-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-confirm-error">
+              <p class="field__error" id="reset-password-confirm-error" data-error-for="passwordConfirm"></p>
+            </div>
+            <button class="btn btn--primary btn--block form-submit" type="submit">Mettre à jour mon mot de passe</button>
+            <p class="form-message auth-message" data-form-message role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="auth-alt">
+            <a href="/connexion">Retour à la connexion</a>
+            <span>Pas encore de compte ? <a href="/inscription">Créer mon compte</a></span>
+          </div>
+        </div>
+
+        <aside class="auth-aside">
+          <p class="eyebrow">Besoin d'aide ?</p>
+          <h2>On te ramène<br><span>dans le bounce.</span></h2>
+          <p>Ton compte te permet de retrouver tes billets et tes informations à tout moment, en toute sécurité.</p>
+          <ul class="check-list">
+            <li>Un code unique et valable 10 minutes</li>
+            <li>Ton mot de passe est chiffré, jamais stocké en clair</li>
+            <li>Tes sessions sont sécurisées par cookie</li>
+          </ul>
+          <p class="auth-note">Si tu n'as plus accès à ton e-mail, contacte <a href="mailto:contact@madforbounce.xyz">contact@madforbounce.xyz</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Rendez-vous en 2027</p>
+          <h2>On se retrouve<br><span>dans le bounce.</span></h2>
+        </div>
+        <form class="newsletter-form" data-newsletter>
+          <label class="sr-only" for="footer-email-forgot">Ton adresse e-mail</label>
+          <input id="footer-email-forgot" name="email" type="email" autocomplete="email" placeholder="Ton e-mail" required>
+          <button class="btn btn--primary" type="submit">OK</button>
+          <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="assets/img/logo.webp" alt="Mad for Bounce — Festival afro-urbain" width="64" height="64">
+          </a>
+          <p>Le festival qui fait vibrer Cotonou. Musique, sport et culture, les 20 et 21 août 2027 à Cotonou.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/madforbounce" target="_blank" rel="noopener" aria-label="IG — Instagram">IG</a>
+            <a href="https://www.tiktok.com/@madforbounce.bj" target="_blank" rel="noopener" aria-label="TT — TikTok">TT</a>
+            <a href="https://www.youtube.com/@madforbounce" target="_blank" rel="noopener" aria-label="YT — YouTube">YT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Festival</h3>
+          <ul>
+            <li><a href="programme.html">Programme</a></li>
+            <li><a href="programme.html#line-up">Line-up</a></li>
+            <li><a href="billetterie.html">Billetterie</a></li>
+            <li><a href="index.html#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pratique</h3>
+          <ul>
+            <li><a href="infos.html">Infos pratiques</a></li>
+            <li><a href="infos.html#acces">Comment venir</a></li>
+            <li><a href="infos.html#faq">FAQ</a></li>
+            <li><a href="infos.html#accessibilite">Accessibilité</a></li>
+            <li><a href="infos.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Légal</h3>
+          <ul>
+            <li><a href="mentions-legales.html#mentions">Mentions légales</a></li>
+            <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+            <li><a href="mentions-legales.html#cookies">Cookies</a></li>
+            <li><a href="mentions-legales.html#cgv">CGV</a></li>
+            <li><a href="billetterie.html#gerer">Gérer ma réservation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Mad for Bounce. Tous droits réservés.</p>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+          <li><a href="billetterie.html#gerer">Billetterie</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/motion.js?v=3" defer></script>
+</body>
+</html>
