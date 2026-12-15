@@ -58,6 +58,15 @@
   },
   "headers": [
     {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/assets/(img|fonts|video|audio)/(.*)",
       "headers": [
         {
@@ -74,6 +83,30 @@
           "value": "public, max-age=86400, stale-while-revalidate=86400"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "madforbouncefest.vercel.app"
+        }
+      ],
+      "destination": "https://madforbounce.xyz/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.madforbounce.xyz"
+        }
+      ],
+      "destination": "https://madforbounce.xyz/$1",
+      "permanent": true
     }
   ]
 }

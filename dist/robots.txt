@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /mon-compte
+Disallow: /mot-de-passe-oublie
+
+Sitemap: https://madforbounce.xyz/sitemap.xml
