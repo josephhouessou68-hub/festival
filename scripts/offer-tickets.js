@@ -9,7 +9,7 @@ if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 const { query, ensureSchema } = require("../lib/db");
 const web3 = require("../lib/web3");
-const { TIERS } = require("../lib/pay");
+const { TIERS, notifyPaid } = require("../lib/pay");
 
 function reference() {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -47,6 +47,7 @@ function reference() {
         if (error.code !== "23505") throw error;
       }
     }
+    await notifyPaid(ticket);
     const nft = await web3.mintForTicket(ticket).catch((e) => `échec NFT (${e.message})`);
     console.log(`${ticket.reference}  ${tier.name}  ${typeof nft === "string" ? nft : web3.isConfigured() ? "NFT frappé" : "sans NFT (Web3 non configuré)"}`);
   }
