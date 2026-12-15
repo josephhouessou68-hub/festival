@@ -17,9 +17,9 @@ contract MadForBounceTicketing is ERC1155, Ownable2Step, EIP712 {
     uint256 public constant TIER_APEX_SALON = 4;
     uint256 public constant TIER_STAFF = 5;
 
-    // Fenêtre initiale (Cotonou, WAT = UTC+1) : 19 août 2027 00:00 -> 22 août 2027 00:00
-    uint256 public validFrom = 1818630000;
-    uint256 public validUntil = 1818889200;
+    // Fenêtre initiale (Cotonou, WAT = UTC+1) : 20 août 2027 00:00 -> 23 août 2027 00:00
+    uint256 public validFrom = 1818716400;
+    uint256 public validUntil = 1818975600;
 
     uint256 public constant MAX_BATCH = 200;
     uint256 public constant MAX_SERIAL_LENGTH = 32;

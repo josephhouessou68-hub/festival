@@ -104,7 +104,7 @@ if (navToggle && primaryNav) {
 const pad = (value) => String(value).padStart(2, "0");
 
 document.querySelectorAll("[data-countdown]").forEach((countdown) => {
-  const targetValue = countdown.dataset.countdown || "2027-08-20T16:00:00+01:00";
+  const targetValue = countdown.dataset.countdown || "2027-08-21T16:00:00+01:00";
   const target = new Date(targetValue).getTime();
 
   if (Number.isNaN(target)) {
