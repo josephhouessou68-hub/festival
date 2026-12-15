@@ -60,7 +60,7 @@
 
   const REASONS = {
     inconnu: ["Billet inconnu", "Ce code ne correspond à aucun billet.", "ko"],
-    non_paye: ["Non payé", "Le paiement de ce billet n'est pas confirmé.", "ko"],
+    non_paye: ["Pass invalide", "Pass non acheté ou paiement non confirmé : entrée refusée.", "ko"],
     deja_utilise: ["Déjà scanné", "Ce billet est déjà entré aujourd'hui.", "warn"],
     hors_festival: ["Festival fermé", "Aucune entrée à valider ce jour.", "ko"],
   };
@@ -89,6 +89,8 @@
       box.classList.add(`adm__result--${tone}`);
       box.append(text("h2", title), text("p", detail));
       if (data.reference) box.append(text("p", `${nice(data)} · ${data.type} · ${data.reference}`, "adm__big"));
+      if (data.statut === "attente_paiement") box.append(text("p", "Paiement en attente."));
+      if (data.statut === "paiement_refuse") box.append(text("p", "Paiement refusé."));
       if (data.scannedAt) box.append(text("p", `Premier scan à ${fmtTime(data.scannedAt)}`));
       if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
     }

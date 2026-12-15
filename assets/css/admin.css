@@ -1,38 +1,26 @@
-.admin-body { background: #0a0810; color: #f6efdc; min-height: 100dvh; margin: 0; }
-.adm { width: min(560px, 100%); margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 40px; display: grid; gap: 14px; }
-.adm__head { display: flex; align-items: center; gap: 12px; }
-.adm__head h1 { margin: 0; font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; }
-.adm__sub { margin: 2px 0 0; font-size: .85rem; opacity: .7; }
-.adm__link { margin-left: auto; background: none; border: 1px solid rgba(246,239,220,.35); color: inherit; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .85rem; cursor: pointer; }
-.adm__card { background: #15111f; border: 1px solid rgba(246,239,220,.14); border-radius: 18px; padding: 16px; display: grid; gap: 12px; }
-.adm__card h2 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; }
-.adm label { font-size: .85rem; opacity: .8; }
-.adm input { width: 100%; box-sizing: border-box; background: #0a0810; color: inherit; border: 1px solid rgba(246,239,220,.3); border-radius: 12px; padding: 14px; font: inherit; font-size: 1.05rem; }
-.adm input:focus-visible, .adm__btn:focus-visible, .adm__link:focus-visible { outline: 3px solid #f4c63d; outline-offset: 2px; }
-.adm__btn { background: #f4c63d; color: #0a0810; border: 0; border-radius: 12px; padding: 15px 18px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: .04em; }
-.adm__btn--ghost { background: transparent; color: #f4c63d; border: 2px solid #f4c63d; }
-.adm__btn:disabled { opacity: .5; cursor: wait; }
-.adm__manual { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.adm__error { margin: 0; color: #ff8a70; font-size: .9rem; }
-.adm__note { margin: 0; font-size: .85rem; opacity: .75; }
-.adm__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.adm__stat { background: #15111f; border: 1px solid rgba(246,239,220,.14); border-radius: 16px; padding: 12px; text-align: center; }
-.adm__stat strong { display: block; font-size: 1.7rem; line-height: 1.1; color: #f4c63d; }
-.adm__stat span { font-size: .72rem; opacity: .75; text-transform: uppercase; letter-spacing: .05em; }
-.adm__camera { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 1 / 1; }
+/* Page staff : réutilise le design du site (account-panel, field, btn). */
+.admin [hidden] { display: none !important; }
+.admin .field { margin-top: 1rem; }
+.admin .form-submit { margin-top: 1rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+.adm__stat { padding: 1rem 0.8rem; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-align: center; }
+.adm__stat strong { display: block; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1; }
+.adm__stat span { display: block; margin-top: 0.35rem; color: rgba(15, 16, 16, 0.6); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.adm__camera { position: relative; margin-top: 1rem; overflow: hidden; border-radius: var(--radius); background: #000; aspect-ratio: 1 / 1; max-width: 460px; }
 .adm__camera video { width: 100%; height: 100%; object-fit: cover; }
-.adm__frame { position: absolute; inset: 18%; border: 3px solid #f4c63d; border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
-.adm__result { border-radius: 20px; padding: 20px; text-align: center; display: grid; gap: 6px; }
-.adm__result--ok { background: #1f8a4c; color: #fff; }
-.adm__result--ko { background: #b3261e; color: #fff; }
-.adm__result--warn { background: #c27a00; color: #fff; }
-.adm__result h2 { margin: 0; font-size: 2rem; text-transform: uppercase; }
-.adm__result p { margin: 0; font-size: 1.05rem; }
-.adm__result .adm__big { font-size: 1.35rem; font-weight: 700; }
-.adm__undo { justify-self: center; margin-top: 6px; background: rgba(0,0,0,.25); color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; cursor: pointer; }
-.adm__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.adm__list li { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; border-top: 1px solid rgba(246,239,220,.1); padding-top: 8px; }
-.adm__list li:first-child { border-top: 0; padding-top: 0; }
-.adm__list small { opacity: .65; display: block; }
-@media (prefers-reduced-motion: no-preference) { .adm__result { animation: adm-pop .18s ease-out; } @keyframes adm-pop { from { transform: scale(.96); opacity: .4; } } }
-.adm [hidden], .adm__camera[hidden] { display: none !important; }
+.adm__frame { position: absolute; inset: 18%; border: 3px solid var(--acid); border-radius: 16px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.admin #adm-cam-btn { margin-top: 1rem; }
+.adm__manual { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.7rem; margin-top: 0.4rem; }
+.adm__result { margin-top: 1.5rem; padding: 1.4rem 1.2rem; border: 2px solid var(--ink); border-radius: var(--radius); text-align: center; display: grid; gap: 0.35rem; color: #fff; }
+.adm__result--ok { background: #1f8a4c; }
+.adm__result--ko { background: #b3261e; }
+.adm__result--warn { background: #c27a00; }
+.adm__result h2 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; text-transform: uppercase; }
+.adm__result p { margin: 0; font-size: 1rem; }
+.adm__result .adm__big { font-size: 1.3rem; font-weight: 700; }
+.adm__undo { justify-self: center; margin-top: 0.5rem; padding: 0.55rem 1.1rem; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.adm__list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.adm__list li { display: flex; justify-content: space-between; gap: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(15, 16, 16, 0.14); font-size: 0.9rem; }
+.adm__list li:first-child { padding-top: 0; border-top: 0; }
+.adm__list small { display: block; color: rgba(15, 16, 16, 0.58); }
+@media (prefers-reduced-motion: no-preference) { .adm__result { animation: adm-pop 0.18s ease-out; } @keyframes adm-pop { from { transform: scale(0.97); } } }
