@@ -534,9 +534,6 @@
               } else {
                 nft.textContent = `NFT ${ticket.reference}`;
               }
-              if (ticket.used) {
-                nft.append(document.createTextNode(" · utilisé"));
-              }
             } else {
               nft.textContent = "NFT en cours de création…";
             }

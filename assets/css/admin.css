@@ -1,0 +1,26 @@
+/* Page staff : réutilise le design du site (account-panel, field, btn). */
+.admin [hidden] { display: none !important; }
+.admin .field { margin-top: 1rem; }
+.admin .form-submit { margin-top: 1rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+.adm__stat { padding: 1rem 0.8rem; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-align: center; }
+.adm__stat strong { display: block; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1; }
+.adm__stat span { display: block; margin-top: 0.35rem; color: rgba(15, 16, 16, 0.6); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.adm__camera { position: relative; margin-top: 1rem; overflow: hidden; border-radius: var(--radius); background: #000; aspect-ratio: 1 / 1; max-width: 460px; }
+.adm__camera video { width: 100%; height: 100%; object-fit: cover; }
+.adm__frame { position: absolute; inset: 18%; border: 3px solid var(--acid); border-radius: 16px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.admin #adm-cam-btn { margin-top: 1rem; }
+.adm__manual { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.7rem; margin-top: 0.4rem; }
+.adm__result { margin-top: 1.5rem; padding: 1.4rem 1.2rem; border: 2px solid var(--ink); border-radius: var(--radius); text-align: center; display: grid; gap: 0.35rem; color: #fff; }
+.adm__result--ok { background: #1f8a4c; }
+.adm__result--ko { background: #b3261e; }
+.adm__result--warn { background: #c27a00; }
+.adm__result h2 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; text-transform: uppercase; }
+.adm__result p { margin: 0; font-size: 1rem; }
+.adm__result .adm__big { font-size: 1.3rem; font-weight: 700; }
+.adm__undo { justify-self: center; margin-top: 0.5rem; padding: 0.55rem 1.1rem; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.adm__list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.adm__list li { display: flex; justify-content: space-between; gap: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(15, 16, 16, 0.14); font-size: 0.9rem; }
+.adm__list li:first-child { padding-top: 0; border-top: 0; }
+.adm__list small { display: block; color: rgba(15, 16, 16, 0.58); }
+@media (prefers-reduced-motion: no-preference) { .adm__result { animation: adm-pop 0.18s ease-out; } @keyframes adm-pop { from { transform: scale(0.97); } } }
