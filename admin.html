@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contrôle d'accès</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0a0810">
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261215a">
+</head>
+<body class="admin-body">
+  <main class="adm">
+    <header class="adm__head">
+      <img src="assets/img/logo.webp" alt="" width="44" height="44">
+      <div>
+        <h1>Contrôle d'accès</h1>
+        <p id="adm-day" class="adm__sub">Espace staff</p>
+      </div>
+      <button type="button" id="adm-logout" class="adm__link" hidden>Quitter</button>
+    </header>
+
+    <form id="adm-login" class="adm__card" autocomplete="off">
+      <label for="adm-token">Code d'accès staff</label>
+      <input id="adm-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button type="submit" class="adm__btn">Entrer</button>
+      <p id="adm-login-error" class="adm__error" role="alert" hidden></p>
+    </form>
+
+    <section id="adm-app" hidden>
+      <div class="adm__stats" id="adm-stats"></div>
+
+      <div class="adm__card">
+        <div class="adm__camera" id="adm-camera" hidden>
+          <video id="adm-video" playsinline muted></video>
+          <div class="adm__frame"></div>
+        </div>
+        <button type="button" id="adm-cam-btn" class="adm__btn">Scanner un QR code</button>
+        <p id="adm-cam-note" class="adm__note" hidden></p>
+        <form id="adm-manual" class="adm__manual" autocomplete="off">
+          <input id="adm-code" type="text" placeholder="MDF-XXXXX" maxlength="24" autocapitalize="characters" spellcheck="false" aria-label="Numéro du billet">
+          <button type="submit" class="adm__btn adm__btn--ghost">Valider</button>
+        </form>
+      </div>
+
+      <div id="adm-result" class="adm__result" role="status" aria-live="polite" hidden></div>
+
+      <div class="adm__card">
+        <h2>Derniers scans</h2>
+        <ul id="adm-recent" class="adm__list"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/admin.js?v=20261215a" defer></script>
+</body>
+</html>

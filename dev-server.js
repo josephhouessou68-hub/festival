@@ -49,6 +49,7 @@ const CLEAN_ROUTES = {
   "/connexion": "connexion.html",
   "/inscription": "inscription.html",
   "/mon-compte": "mon-compte.html",
+  "/admin": "admin.html",
   "/mot-de-passe-oublie": "mot-de-passe-oublie.html",
 };
 
