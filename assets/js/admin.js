@@ -127,10 +127,24 @@
   async function startCamera() {
     const note = $("adm-cam-note");
     note.hidden = true;
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      note.textContent = "La caméra n'est pas disponible ici : ouvre cette page en HTTPS dans Chrome ou Safari, ou saisis le numéro du pass.";
+      note.hidden = false;
+      return;
+    }
     try {
+      // Déclenche la fenêtre d'autorisation du navigateur (« Autoriser l'accès à la caméra »).
       state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-    } catch {
-      note.textContent = "Caméra indisponible : autorise-la dans le navigateur ou saisis le numéro du billet.";
+    } catch (error) {
+      const name = error && error.name;
+      note.textContent =
+        name === "NotAllowedError" || name === "SecurityError"
+          ? "Accès à la caméra refusé. Appuie sur le cadenas à côté de l'adresse du site, choisis « Autoriser » pour la caméra, puis recharge la page."
+          : name === "NotFoundError"
+            ? "Aucune caméra détectée sur cet appareil. Saisis le numéro du pass."
+            : name === "NotReadableError"
+              ? "La caméra est utilisée par une autre application. Ferme-la puis réessaie."
+              : "Impossible d'ouvrir la caméra. Saisis le numéro du pass.";
       note.hidden = false;
       return;
     }
@@ -221,6 +235,24 @@
     submitCode($("adm-code").value);
     $("adm-code").value = "";
   });
+
+  // Informe l'utilisateur de l'état de l'autorisation caméra avant le premier scan.
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "camera" }).then((status) => {
+      const btn = $("adm-cam-btn");
+      const apply = () => {
+        const note = $("adm-cam-note");
+        if (status.state === "denied") {
+          note.textContent = "La caméra est bloquée pour ce site. Appuie sur le cadenas à côté de l'adresse, autorise la caméra, puis recharge la page.";
+          note.hidden = false;
+        } else if (status.state === "prompt" && !state.stream) {
+          btn.textContent = "Autoriser la caméra et scanner";
+        }
+      };
+      apply();
+      status.onchange = apply;
+    }).catch(() => {});
+  }
 
   let saved = "";
   try { saved = sessionStorage.getItem(KEY) || ""; } catch { /* ignoré */ }
