@@ -58,6 +58,48 @@
     return true;
   }
 
+  function rowButtons(li, items) {
+    const box = document.createElement("div");
+    box.className = "adm__actions";
+    items.forEach(([label, path, danger]) => {
+      const b = text("button", label, "adm__mini" + (danger ? " adm__mini--ko" : ""));
+      b.type = "button";
+      b.addEventListener("click", async () => {
+        b.disabled = true;
+        const { status, data } = await api(path, { method: "POST" });
+        if (status === 200 && data.code) alert(`L'e-mail n'a pas pu être envoyé. Code à transmettre (affiché une seule fois) :\n\n${data.code}`);
+        else if (status !== 200) alert(data.error || "Action impossible.");
+        loadOrg();
+      });
+      box.append(b);
+    });
+    li.append(box);
+  }
+
+  async function loadOrg() {
+    const { status, data } = await api("/api/admin/requests");
+    $("adm-org").hidden = status !== 200;
+    if (status !== 200) return;
+    const reqs = $("adm-reqs");
+    reqs.replaceChildren(...(data.requests || []).map((r) => {
+      const li = document.createElement("li");
+      li.style.flexDirection = "column";
+      li.append(text("span", `${r.prenom} ${r.nom} · ${r.age} ans · ${r.sexe}`), text("small", `${r.fonction} · ${r.email}${r.telephone ? " · " + r.telephone : ""}${r.message ? " · " + r.message : ""}`));
+      rowButtons(li, [["Approuver", `/api/admin/requests/${r.id}/approve`], ["Refuser", `/api/admin/requests/${r.id}/refuse`, true]]);
+      return li;
+    }));
+    if (!(data.requests || []).length) reqs.replaceChildren(text("li", "Aucune demande en attente."));
+    const team = $("adm-team");
+    team.replaceChildren(...(data.team || []).map((m) => {
+      const li = document.createElement("li");
+      li.style.flexDirection = "column";
+      li.append(text("span", `${m.prenom} ${m.nom}${m.active ? "" : " (révoqué)"}`), text("small", `${m.fonction || ""} · ${m.email}`));
+      if (m.active) rowButtons(li, [["Révoquer", `/api/admin/staff/${m.id}/revoke`, true]]);
+      return li;
+    }));
+    if (!(data.team || []).length) team.replaceChildren(text("li", "Aucun membre pour l'instant."));
+  }
+
   const REASONS = {
     inconnu: ["Billet inconnu", "Ce code ne correspond à aucun billet.", "ko"],
     non_paye: ["Pass invalide", "Pass non acheté ou paiement non confirmé : entrée refusée.", "ko"],
@@ -200,6 +242,7 @@
     $("adm-logout").hidden = true;
     $("adm-login").hidden = false;
     $("adm-day").textContent = "Espace staff";
+    $("adm-org").hidden = true;
   }
 
   async function enter(token) {
@@ -214,8 +257,34 @@
     $("adm-app").hidden = false;
     $("adm-logout").hidden = false;
     await refresh();
+    loadOrg();
     return true;
   }
+
+  const show = (req) => { $("adm-login").hidden = req; $("adm-req").hidden = !req; };
+  $("adm-req-open").addEventListener("click", () => show(true));
+  $("adm-req-back").addEventListener("click", () => show(false));
+  $("adm-req").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const msg = $("adm-req-msg");
+    const body = Object.fromEntries(new FormData(form).entries());
+    const submit = form.querySelector(".form-submit");
+    submit.disabled = true;
+    msg.hidden = true;
+    try {
+      const response = await fetch("/api/staff/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await response.json().catch(() => ({}));
+      msg.className = "form-message" + (response.ok ? "" : " account-error");
+      msg.textContent = response.ok ? "Demande envoyée. Tu recevras ton code par e-mail dès qu'elle sera validée." : data.error || "Envoi impossible.";
+      if (response.ok) form.reset();
+    } catch {
+      msg.className = "form-message account-error";
+      msg.textContent = "Connexion impossible.";
+    }
+    msg.hidden = false;
+    submit.disabled = false;
+  });
 
   $("adm-login").addEventListener("submit", async (event) => {
     event.preventDefault();
