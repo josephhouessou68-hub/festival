@@ -25,7 +25,7 @@
 .adm__list small { display: block; color: rgba(15, 16, 16, 0.58); }
 @media (prefers-reduced-motion: no-preference) { .adm__result { animation: adm-pop 0.18s ease-out; } @keyframes adm-pop { from { transform: scale(0.97); } } }
 .adm__actions { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
-.adm__mini { padding: 0.45rem 0.9rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--gold, #f4c430); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.adm__mini { padding: 0.45rem 0.9rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--poster-gold, #f4c63d); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 .adm__mini--ko { background: transparent; }
 .adm__mini:disabled { opacity: 0.5; }
 .admin textarea, .admin select { width: 100%; font: inherit; }
