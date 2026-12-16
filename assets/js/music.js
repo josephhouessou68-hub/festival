@@ -315,9 +315,10 @@ const advance = () => {
   playTrack(track);
 };
 
+const GESTURES = ["pointerdown", "click", "touchstart", "touchend", "keydown"];
+
 const onGesture = () => {
-  document.removeEventListener("click", onGesture);
-  document.removeEventListener("touchstart", onGesture);
+  GESTURES.forEach((name) => document.removeEventListener(name, onGesture));
 
   if (!gestureArmed) {
     return;
@@ -344,8 +345,7 @@ const armGesture = () => {
   }
 
   gestureArmed = true;
-  document.addEventListener("click", onGesture, { once: true, passive: true });
-  document.addEventListener("touchstart", onGesture, { once: true, passive: true });
+  GESTURES.forEach((name) => document.addEventListener(name, onGesture, { passive: true }));
 };
 
 audio.addEventListener("error", () => {
@@ -424,6 +424,15 @@ window.addEventListener("resize", schedulePosition);
 window.addEventListener("orientationchange", schedulePosition);
 window.addEventListener("load", positionButton);
 
-armGesture();
+// Lecture automatique à l'arrivée et à chaque rechargement. Si le navigateur la bloque,
+// la musique démarre dès le premier geste (toucher, clic, touche).
+started = true;
+advance();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && !started && !gestureArmed) {
+    started = true;
+    advance();
+  }
+});
 updateButton();
 positionButton();
