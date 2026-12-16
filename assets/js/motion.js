@@ -14,10 +14,6 @@
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   });
 
-  const bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  document.body.appendChild(bar);
-
   let ticking = false;
   const onScroll = () => {
     if (ticking) {
@@ -27,8 +23,6 @@
     window.requestAnimationFrame(() => {
       ticking = false;
       toTop.classList.toggle("is-shown", window.scrollY > 700);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
