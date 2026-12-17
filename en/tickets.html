@@ -26,10 +26,10 @@
     document.documentElement.classList.add("js");
   </script>
   <script src="/assets/js/main.js?v=20261215a" defer></script>
-  <link rel="canonical" href="https://madforbounce.xyz/en/tickets">
-  <link rel="alternate" hreflang="fr" href="https://madforbounce.xyz/billetterie">
+  <link rel="alternate" hreflang="fr" href="https://madforbounce.xyz/fr/tickets">
   <link rel="alternate" hreflang="en" href="https://madforbounce.xyz/en/tickets">
-  <link rel="alternate" hreflang="x-default" href="https://madforbounce.xyz/billetterie">
+  <link rel="alternate" hreflang="x-default" href="https://madforbounce.xyz/fr/tickets">
+  <link rel="canonical" href="https://madforbounce.xyz/en/tickets">
   <meta property="og:url" content="https://madforbounce.xyz/en/tickets">
   <meta property="og:image" content="https://madforbounce.xyz/assets/img/hero.webp">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment recevoir son billet ?", "acceptedAnswer": {"@type": "Answer", "text": "Once online payment is confirmed, your named e-ticket with QR code is sent by email as a PDF."}}, {"@type": "Question", "name": "Are tickets accessible to people with disabilities?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a companion rate and adapted spaces are available on request by email."}}], "inLanguage": "en"}</script>
@@ -43,15 +43,14 @@
       <div class="nav-side nav-side--left">
         <nav aria-label="Main navigation">
           <ul class="nav-list">
-            <li><a href="/en/">Home</a></li>
+            <li><a href="/en">Home</a></li>
             <li><a href="/en/lineup">Line-up</a></li>
             <li><a href="/en/tickets" aria-current="page">Tickets</a></li>
             <li><a href="/en/info">Info</a></li>
-            <li><a class="lang-switch" href="/billetterie" data-lang="fr" hreflang="fr" lang="fr">FR</a></li>
           </ul>
         </nav>
       </div>
-      <a class="brand" href="/en/">
+      <a class="brand" href="/en">
         <img class="brand__logo" src="/assets/img/logo.webp" alt="Mad for Bounce — Afro-urban festival" width="64" height="64">
       </a>
       <div class="nav-side nav-side--right">
@@ -68,11 +67,10 @@
         <div>
           <p class="nav-overlay__eyebrow">Menu</p>
           <ul class="nav-overlay__list">
-            <li><a href="/en/">Home</a></li>
+            <li><a href="/en">Home</a></li>
             <li><a href="/en/lineup">Line-up</a></li>
             <li><a href="/en/tickets" aria-current="page">Tickets</a></li>
             <li><a href="/en/info">Info</a></li>
-            <li><a class="lang-switch" href="/billetterie" data-lang="fr" hreflang="fr" lang="fr">FR</a></li>
           </ul>
         </div>
         <a class="btn btn--primary" href="/en/tickets">Get my passes</a>
@@ -305,7 +303,7 @@
       </div>
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/en/">
+          <a class="brand" href="/en">
             <img class="brand__logo" src="/assets/img/logo.webp" alt="Mad for Bounce — Afro-urban festival" width="64" height="64">
           </a>
           <p>The summer festival lighting up Cotonou on 21 and 22 August 2027 at the Palais des Congrès.</p>
@@ -321,7 +319,7 @@
             <li><a href="/en/lineup">Line-up</a></li>
             <li><a href="/en/lineup#line-up">Line-up</a></li>
             <li><a href="/en/tickets">Tickets</a></li>
-            <li><a href="/en/#newsletter">Newsletter</a></li>
+            <li><a href="/en#newsletter">Newsletter</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -337,10 +335,10 @@
         <div class="footer-col">
           <h3>Legal</h3>
           <ul>
-            <li><a href="/en/legal-notice#mentions">Legal notice</a></li>
-            <li><a href="/en/legal-notice#confidentialite">Privacy</a></li>
-            <li><a href="/en/legal-notice#cookies">Cookies</a></li>
-            <li><a href="/en/legal-notice#cgv">Terms of sale</a></li>
+            <li><a href="/en/legal#mentions">Legal notice</a></li>
+            <li><a href="/en/legal#confidentialite">Privacy</a></li>
+            <li><a href="/en/legal#cookies">Cookies</a></li>
+            <li><a href="/en/legal#cgv">Terms of sale</a></li>
             <li><a href="/en/tickets#gerer">Manage my booking</a></li>
           </ul>
         </div>
@@ -348,8 +346,8 @@
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Mad for Bounce. All rights reserved.</p>
         <ul>
-          <li><a href="/en/legal-notice">Legal notice</a></li>
-          <li><a href="/en/legal-notice#confidentialite">Privacy</a></li>
+          <li><a href="/en/legal">Legal notice</a></li>
+          <li><a href="/en/legal#confidentialite">Privacy</a></li>
           <li><a href="/en/tickets#gerer">Tickets</a></li>
         </ul>
       </div>
@@ -387,14 +385,14 @@
       </div>
       <label class="checkbox">
         <input type="checkbox" name="consentement" required>
-        <span>I have read and accept the <a href="/en/legal-notice#cgv" target="_blank" rel="noopener">terms of sale</a>.</span>
+        <span>I have read and accept the <a href="/en/legal#cgv" target="_blank" rel="noopener">terms of sale</a>.</span>
       </label>
       <button class="btn btn--primary btn--block" type="button" id="booking-pay">Pay online</button>
       <p class="form-message" data-form-message role="status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="/assets/js/lang-switch.js?v=1" defer></script>
-  <script src="/assets/js/pricing.js?v=1" defer></script>
+  <script src="/assets/js/locale.js?v=1" defer></script>
+  <script src="/assets/js/pricing.js?v=2" defer></script>
   <script src="/assets/js/motion.js?v=20261217" defer></script>
 </body>
 </html>

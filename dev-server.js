@@ -50,12 +50,6 @@ const CLEAN_ROUTES = {
   "/inscription": "inscription.html",
   "/mon-compte": "mon-compte.html",
   "/admin": "admin.html",
-  "/en": "en/index.html",
-  "/en/": "en/index.html",
-  "/en/tickets": "en/tickets.html",
-  "/en/lineup": "en/lineup.html",
-  "/en/info": "en/info.html",
-  "/en/legal-notice": "en/legal-notice.html",
   "/mot-de-passe-oublie": "mot-de-passe-oublie.html",
 };
 
@@ -144,7 +138,13 @@ function serveFile(req, res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+const PAGE_FILES = { fr: { "": "index.html", lineup: "programme.html", tickets: "billetterie.html", info: "infos.html", legal: "mentions-legales.html" }, en: { "": "en/index.html", lineup: "en/lineup.html", tickets: "en/tickets.html", info: "en/info.html", legal: "en/legal.html" } };
+
 function resolvePage(pathname) {
+  const m = pathname.match(/^\/(fr|en)(?:\/(lineup|tickets|info|legal))?(?:\/[A-Za-z]{2})?\/?$/) || pathname.match(/^\/(fr|en)\/()[A-Za-z]{2}\/?$/);
+  if (m) {
+    return PAGE_FILES[m[1]][m[2] || ""];
+  }
   if (CLEAN_ROUTES[pathname]) {
     return CLEAN_ROUTES[pathname];
   }

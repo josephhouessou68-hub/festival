@@ -12,10 +12,10 @@
     return;
   }
 
-  if (!festivalList.querySelector('a[href="index.html"]')) {
+  if (!festivalList.querySelector('a[href="/fr"]')) {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = "index.html";
+    link.href = "/fr";
     link.textContent = "Accueil";
     item.appendChild(link);
     festivalList.insertBefore(item, festivalList.firstChild);
