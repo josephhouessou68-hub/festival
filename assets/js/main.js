@@ -330,6 +330,7 @@ if (bookingDialog) {
             email: data.email,
             quantite: Number(data.quantite) || 1,
             lang: EN ? "en" : "fr",
+            cc: document.documentElement.dataset.cc || "",
           }),
         });
         const payload = await response.json().catch(() => ({}));

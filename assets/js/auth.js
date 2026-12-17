@@ -480,7 +480,7 @@
           "Tes billets apparaîtront ici dès ton achat. Le QR code s'active quand le paiement est validé.";
         const link = document.createElement("a");
         link.className = "btn btn--primary";
-        link.href = "billetterie.html";
+        link.href = "/fr/tickets";
         link.textContent = "Voir la billetterie";
         empty.append(title, text, link);
         ticketsRoot.appendChild(empty);
