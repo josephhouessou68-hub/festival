@@ -16,6 +16,11 @@ pages.forEach((page) => {
   fs.copyFileSync(path.join(root, page), path.join(out, page));
 });
 
+const enDir = path.join(root, "en");
+if (fs.existsSync(enDir)) {
+  fs.cpSync(enDir, path.join(out, "en"), { recursive: true });
+}
+
 ["robots.txt", "sitemap.xml"].forEach((file) => {
   if (fs.existsSync(path.join(root, file))) {
     fs.copyFileSync(path.join(root, file), path.join(out, file));

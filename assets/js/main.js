@@ -165,7 +165,7 @@ document.querySelectorAll("[data-newsletter]").forEach((form) => {
     }
 
     if (message) {
-      message.textContent = "Merci ! Ton inscription à la newsletter est confirmée.";
+      message.textContent = (document.documentElement.lang === "en" ? "Thanks! You are subscribed to the newsletter." : "Merci ! Ton inscription à la newsletter est confirmée.");
       message.classList.remove("is-error");
       message.classList.add("is-success");
     }
@@ -186,7 +186,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
     }
 
     if (message) {
-      message.textContent = "Message envoyé ! L'équipe te répond sous 48 h ouvrées.";
+      message.textContent = (document.documentElement.lang === "en" ? "Message sent! The team will reply within 48 business hours." : "Message envoyé ! L'équipe te répond sous 48 h ouvrées.");
       message.classList.remove("is-error");
       message.classList.add("is-success");
     }
@@ -212,7 +212,7 @@ if (filterButtons.length && artistCards.length) {
     });
 
     if (artistCount) {
-      artistCount.textContent = `${visible} artiste${visible > 1 ? "s" : ""} affiché${visible > 1 ? "s" : ""}`;
+      artistCount.textContent = (document.documentElement.lang === "en" ? `${visible} artist${visible > 1 ? "s" : ""} shown` : `${visible} artiste${visible > 1 ? "s" : ""} affiché${visible > 1 ? "s" : ""}`);
     }
   };
 
@@ -314,8 +314,9 @@ if (bookingDialog) {
         bookingMessage.classList.toggle("is-success", !isError);
       };
 
+      const EN = document.documentElement.lang === "en";
       payButton.disabled = true;
-      showMessage("Redirection vers le paiement sécurisé…", false);
+      showMessage(EN ? "Redirecting to secure payment…" : "Redirection vers le paiement sécurisé…", false);
 
       try {
         const response = await fetch("/api/pay/checkout", {
@@ -328,6 +329,7 @@ if (bookingDialog) {
             nom: data.nom,
             email: data.email,
             quantite: Number(data.quantite) || 1,
+            lang: EN ? "en" : "fr",
           }),
         });
         const payload = await response.json().catch(() => ({}));
@@ -335,9 +337,9 @@ if (bookingDialog) {
           window.location.assign(payload.checkoutUrl);
           return;
         }
-        showMessage(payload.error || "Le paiement est momentanément indisponible. Réessaie dans un instant.", true);
+        showMessage(payload.error || (EN ? "Payment is temporarily unavailable. Please try again in a moment." : "Le paiement est momentanément indisponible. Réessaie dans un instant."), true);
       } catch (error) {
-        showMessage("Connexion impossible. Vérifie ton réseau et réessaie.", true);
+        showMessage(EN ? "Connection failed. Check your network and try again." : "Connexion impossible. Vérifie ton réseau et réessaie.", true);
       }
       payButton.disabled = false;
     });

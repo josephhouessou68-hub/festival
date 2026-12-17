@@ -14,6 +14,30 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/tickets",
+      "destination": "/en/tickets.html"
+    },
+    {
+      "source": "/en/lineup",
+      "destination": "/en/lineup.html"
+    },
+    {
+      "source": "/en/info",
+      "destination": "/en/info.html"
+    },
+    {
+      "source": "/en/legal-notice",
+      "destination": "/en/legal-notice.html"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },
@@ -132,6 +156,150 @@
       ],
       "destination": "https://madforbounce.xyz/$1",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/index",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/billetterie",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/tickets",
+      "permanent": false
+    },
+    {
+      "source": "/programme",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/lineup",
+      "permanent": false
+    },
+    {
+      "source": "/infos",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/info",
+      "permanent": false
+    },
+    {
+      "source": "/mentions-legales",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "^(?!(?:BJ|TG|BF|CI|SN|ML|NE|GN|GW|CM|GA|CG|CD|TD|CF|GQ|DJ|KM|MG|BI|RW|MR|MA|DZ|TN|CV|SC|MU)$).+$"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "^(?!.*(?:[Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Pp]review|facebookexternalhit)).*$"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "mfb_lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/en/legal-notice",
+      "permanent": false
     }
   ]
 }
