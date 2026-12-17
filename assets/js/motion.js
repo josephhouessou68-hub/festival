@@ -55,7 +55,7 @@
   }
 
   // Prix : compte jusqu'à la valeur quand la carte apparaît
-  const priceNodes = document.querySelectorAll(".pass-card__price, .pass-tile__price");
+  const priceNodes = document.documentElement.lang === "en" ? [] : document.querySelectorAll(".pass-card__price, .pass-tile__price");
   if ("IntersectionObserver" in window && priceNodes.length) {
     const countObserver = new IntersectionObserver(
       (entries) => {

@@ -2,6 +2,7 @@
   const form = document.getElementById("lineup-form");
   if (!form) return;
   const msg = document.getElementById("lineup-msg");
+  const EN = form.dataset.lang === "en";
   const KEY = "mfb_lineup_device";
   const say = (text, ok) => {
     msg.textContent = text;
@@ -20,7 +21,7 @@
     }
   } catch { /* stockage indisponible */ }
   try {
-    if (localStorage.getItem(KEY + "_done")) { lock(); say("Tu as déjà fait ta proposition. Merci !", true); }
+    if (localStorage.getItem(KEY + "_done")) { lock(); say(EN ? "You have already made your suggestion. Thank you!" : "Tu as déjà fait ta proposition. Merci !", true); }
   } catch { /* ignoré */ }
 
   form.addEventListener("submit", async (event) => {
@@ -35,12 +36,12 @@
       if (response.ok || response.status === 409) {
         try { localStorage.setItem(KEY, deviceId); localStorage.setItem(KEY + "_done", "1"); } catch { /* ignoré */ }
         lock();
-        say(response.ok ? "Merci ! Ta proposition a bien été envoyée." : data.error, true);
+        say(response.ok ? (EN ? "Thank you! Your suggestion has been sent." : "Merci ! Ta proposition a bien été envoyée.") : (EN ? "You have already made your suggestion. Thank you!" : data.error), true);
         return;
       }
-      say(data.error || "Envoi impossible.", false);
+      say(EN ? "Could not send. Please try again." : data.error || "Envoi impossible.", false);
     } catch {
-      say("Connexion impossible. Réessaie.", false);
+      say(EN ? "Connection failed. Please try again." : "Connexion impossible. Réessaie.", false);
     }
     btn.disabled = false;
   });
