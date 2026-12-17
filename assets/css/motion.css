@@ -332,7 +332,6 @@
 }
 
 /* Fluidité : entrée de page, barre de progression, survols doux */
-.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--poster-gold, #f4c63d); z-index: 200; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   body { animation: mfb-page 0.45s ease-out both; }
   @keyframes mfb-page { from { opacity: 0; } }
