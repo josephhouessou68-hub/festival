@@ -87,38 +87,22 @@
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Line-up · 2027 Edition</p>
-        <h1>Two days.<br>One soundtrack.<br><span class="text-lime">Zero downtime.</span></h1>
-        <p class="lead">The full line-up is coming soon: artists, schedule and stages will be revealed shortly. 2027 passes are already on sale online.</p>
-        <div class="page-hero__meta">
-          <span>21 &amp; 22 August 2027</span>
-          <span>Cotonou, Benin</span>
-          <span>Line-up to come</span>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#line-up">See the line-up</a>
-          <a class="btn btn--ghost" href="/en/tickets">Get my passes</a>
-        </div>
+        <h1>The line-up<br><span class="text-lime">is yours.</span></h1>
+        <p class="lead">Tell us which artist you want to see at the festival. No account needed: one suggestion per device.</p>
       </div>
     </section>
 
-    <section class="section" id="line-up">
+    <section class="section" id="proposer">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">2027 Line-up</p>
-          <h2>Coming soon.</h2>
-          <p class="lead">The full line-up, schedule and stages will be revealed shortly. In the meantime, 2027 passes are on sale online.</p>
-        </div>
-        <div class="cta-banner reveal">
-          <div>
-            <p class="eyebrow">Line-up in the works</p>
-            <h2>The line-up is coming soon.</h2>
-            <p>Subscribe to the newsletter to receive the poster and schedule first as soon as they are published.</p>
+        <form id="lineup-form" class="account-panel reveal" autocomplete="off" data-lang="en">
+          <div class="field">
+            <label for="lineup-artiste">Artist name</label>
+            <input id="lineup-artiste" name="artiste" required minlength="2" maxlength="120" placeholder="e.g. Burna Boy">
           </div>
-          <div class="cta-banner__actions">
-            <a class="btn btn--primary" href="/en/#newsletter">Notify me</a>
-            <a class="btn btn--ghost" href="/en/tickets">See the passes</a>
-          </div>
-        </div>
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+          <button class="btn btn--primary btn--block form-submit" type="submit">Send my suggestion</button>
+          <p id="lineup-msg" class="form-message" role="status" hidden></p>
+        </form>
       </div>
     </section>
 
@@ -205,6 +189,7 @@
     </div>
   </footer>
   <script src="/assets/js/lang-switch.js?v=1" defer></script>
+  <script src="/assets/js/lineup.js?v=1" defer></script>
   <script src="/assets/js/pricing.js?v=1" defer></script>
   <script src="/assets/js/motion.js?v=20261217" defer></script>
 </body>

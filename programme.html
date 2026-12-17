@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261214">
   <link rel="stylesheet" href="assets/css/account.css?v=20261214n">
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261217">
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261217b">
   <script>
     document.documentElement.classList.add("js");
   </script>
@@ -88,39 +88,23 @@
   <main id="contenu">
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Programme · Édition 2027</p>
-        <h1>Deux jours.<br>Une seule bande-son.<br><span class="text-lime">Zéro temps mort.</span></h1>
-        <p class="lead">Le programme complet arrive bientôt : line-up, horaires et scènes seront dévoilés prochainement. Les pass 2027 sont déjà disponibles à l'achat en ligne.</p>
-        <div class="page-hero__meta">
-          <span>21 &amp; 22 août 2027</span>
-          <span>Cotonou, Bénin</span>
-          <span>Programmation à venir</span>
-        </div>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#line-up">Voir la programmation</a>
-          <a class="btn btn--ghost" href="billetterie.html">Prendre mes pass</a>
-        </div>
+        <p class="eyebrow">Line-up · Édition 2027</p>
+        <h1>Le line-up,<br><span class="text-lime">c'est toi.</span></h1>
+        <p class="lead">Dis-nous quel artiste tu veux voir au festival. Pas besoin de compte : une proposition par appareil.</p>
       </div>
     </section>
 
-    <section class="section" id="line-up">
+    <section class="section" id="proposer">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Programmation 2027</p>
-          <h2>Coming soon.</h2>
-          <p class="lead">Le line-up complet, les horaires et les scènes seront dévoilés prochainement. En attendant, les pass 2027 sont disponibles à l'achat en ligne.</p>
-        </div>
-        <div class="cta-banner reveal">
-          <div>
-            <p class="eyebrow">Line-up en préparation</p>
-            <h2>Le programme arrive bientôt.</h2>
-            <p>Inscris-toi à la newsletter pour recevoir l'affiche et les horaires en priorité dès leur publication.</p>
+        <form id="lineup-form" class="account-panel reveal" autocomplete="off">
+          <div class="field">
+            <label for="lineup-artiste">Nom de l'artiste</label>
+            <input id="lineup-artiste" name="artiste" required minlength="2" maxlength="120" placeholder="Ex. Burna Boy">
           </div>
-          <div class="cta-banner__actions">
-            <a class="btn btn--primary" href="index.html#newsletter">Être prévenu</a>
-            <a class="btn btn--ghost" href="billetterie.html">Voir les pass</a>
-          </div>
-        </div>
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+          <button class="btn btn--primary btn--block form-submit" type="submit">Envoyer ma proposition</button>
+          <p id="lineup-msg" class="form-message" role="status" hidden></p>
+        </form>
       </div>
     </section>
 
@@ -208,6 +192,7 @@
   </footer>
   <script src="assets/js/account-nav.js?v=20261214" defer></script>
   <script src="assets/js/lang-switch.js?v=1" defer></script>
-  <script src="assets/js/motion.js?v=20261217" defer></script>
+  <script src="assets/js/lineup.js?v=1" defer></script>
+  <script src="assets/js/motion.js?v=20261217b" defer></script>
 </body>
 </html>
