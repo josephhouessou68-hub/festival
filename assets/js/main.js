@@ -57,18 +57,33 @@ document.querySelectorAll("[data-hero-video]").forEach((video) => {
     return;
   }
 
+  // Safari/iOS : lecture automatique seulement si la vidéo est muette (propriété, pas seulement l'attribut).
+  video.muted = true;
+  video.defaultMuted = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+  video.preload = "auto";
+
   const playVideo = () => {
+    if (!video.paused) {
+      return;
+    }
     const playback = video.play();
     if (playback && typeof playback.catch === "function") {
       playback.catch(() => {});
     }
   };
 
-  if (video.readyState >= 2) {
-    playVideo();
-  } else {
-    video.addEventListener("loadeddata", playVideo, { once: true });
-  }
+  playVideo();
+  ["loadedmetadata", "loadeddata", "canplay"].forEach((name) => video.addEventListener(name, playVideo));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      playVideo();
+    }
+  });
+  // Mode économie d'énergie iOS : la lecture démarre au premier geste.
+  ["touchend", "click", "keydown"].forEach((name) => document.addEventListener(name, playVideo, { once: true, passive: true }));
 });
 
 const header = document.querySelector(".site-header");

@@ -314,19 +314,18 @@ const advance = () => {
   playTrack(track);
 };
 
-const GESTURES = ["pointerdown", "click", "touchstart", "touchend", "keydown"];
+// Safari/iOS : seuls click, touchend et keydown débloquent le son (pas touchstart/pointerdown).
+const GESTURES = ["click", "touchend", "pointerup", "keydown"];
 
 const onGesture = () => {
-  GESTURES.forEach((name) => document.removeEventListener(name, onGesture));
-
   if (!gestureArmed) {
     return;
   }
 
-  gestureArmed = false;
   started = true;
 
-  if (currentTrack && !audio.paused) {
+  // Les écouteurs restent actifs tant que le son ne joue pas vraiment (voir l'événement "playing").
+  if (currentTrack && audio.paused) {
     const playback = audio.play();
     if (playback && typeof playback.catch === "function") {
       playback.catch(() => {});
@@ -335,8 +334,15 @@ const onGesture = () => {
     return;
   }
 
-  advance();
+  if (!currentTrack) {
+    advance();
+  }
 };
+
+audio.addEventListener("playing", () => {
+  gestureArmed = false;
+  GESTURES.forEach((name) => document.removeEventListener(name, onGesture));
+});
 
 const armGesture = () => {
   if (gestureArmed) {
