@@ -7,7 +7,7 @@ const FADE_SECONDS = 1;
 const MUTE_KEY = "mfb-music-muted-v2";
 
 const audio = new Audio();
-audio.preload = "auto";
+audio.preload = "none";
 audio.volume = 0;
 
 let currentTrack = null;
@@ -30,7 +30,7 @@ try {
 audio.muted = muted;
 
 const preload = (track) => {
-  if (!track || typeof fetch !== "function") {
+  if (!track || typeof fetch !== "function" || (currentTrack && track.src === currentTrack.src)) {
     return;
   }
   fetch(track.src, { cache: "force-cache" }).catch(() => {});
@@ -124,6 +124,7 @@ muteButton.addEventListener("click", () => {
       // localStorage indisponible : le bouton reste fonctionnel pour la session.
     }
     updateButton();
+    boot();
     onGesture();
     return;
   }
@@ -205,8 +206,6 @@ const playTrack = (track) => {
   if (audio.src !== absoluteSrc) {
     audio.src = track.src;
   }
-
-  preload(track);
 
   let finished = false;
 
@@ -426,12 +425,36 @@ window.addEventListener("load", positionButton);
 
 // Lecture automatique à l'arrivée et à chaque rechargement. Si le navigateur la bloque,
 // la musique démarre dès le premier geste (toucher, clic, touche).
-started = true;
-advance();
+// Le téléchargement de la piste est différé après le chargement de la page (ou au premier geste)
+// pour ne pas concurrencer les ressources critiques (images, polices, vidéo du héros).
+let booted = false;
+const boot = () => {
+  if (booted) {
+    return;
+  }
+  booted = true;
+  started = true;
+  advance();
+};
+
+const bootOnGesture = () => boot();
+GESTURES.forEach((name) =>
+  document.addEventListener(name, bootOnGesture, { passive: true, capture: true, once: true })
+);
+
+const scheduleBoot = () => {
+  if (document.readyState === "complete") {
+    boot();
+  } else {
+    window.addEventListener("load", boot, { once: true });
+  }
+};
+
+scheduleBoot();
+
 window.addEventListener("pageshow", (event) => {
   if (event.persisted && !started && !gestureArmed) {
-    started = true;
-    advance();
+    boot();
   }
 });
 updateButton();

@@ -1,6 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+const zlib = require("node:zlib");
 
 if (fs.existsSync(path.join(__dirname, ".env"))) {
   process.loadEnvFile(path.join(__dirname, ".env"));
@@ -83,7 +84,57 @@ function isBlocked(pathname) {
   );
 }
 
-function serveFile(req, res, filePath) {
+const COMPRESSIBLE_EXTS = new Set([".html", ".css", ".js", ".json", ".svg", ".txt", ".xml", ".webmanifest"]);
+const compressionCache = new Map();
+const COMPRESSION_CACHE_LIMIT = 128;
+
+function pickEncoding(header) {
+  if (!header) {
+    return null;
+  }
+  const accepted = String(header)
+    .toLowerCase()
+    .split(",")
+    .map((part) => {
+      const [name, ...params] = part.trim().split(";");
+      let q = 1;
+      for (const param of params) {
+        const match = /^\s*q=([0-9.]+)\s*$/.exec(param);
+        if (match) {
+          q = Number(match[1]);
+        }
+      }
+      return { name: name.trim(), q };
+    })
+    .filter((entry) => entry.name && entry.q > 0);
+  if (accepted.some((entry) => entry.name === "br")) {
+    return "br";
+  }
+  if (accepted.some((entry) => entry.name === "gzip" || entry.name === "*")) {
+    return "gzip";
+  }
+  return null;
+}
+
+function compressedFile(filePath, stat, encoding) {
+  const key = `${filePath}|${stat.mtimeMs}|${stat.size}|${encoding}`;
+  const cached = compressionCache.get(key);
+  if (cached) {
+    return cached;
+  }
+  const source = fs.readFileSync(filePath);
+  const buffer =
+    encoding === "br"
+      ? zlib.brotliCompressSync(source, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } })
+      : zlib.gzipSync(source, { level: 6 });
+  if (compressionCache.size >= COMPRESSION_CACHE_LIMIT) {
+    compressionCache.delete(compressionCache.keys().next().value);
+  }
+  compressionCache.set(key, buffer);
+  return buffer;
+}
+
+function serveFile(req, res, filePath, options = {}) {
   let stat;
   try {
     stat = fs.statSync(filePath);
@@ -102,12 +153,22 @@ function serveFile(req, res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
   const type = MIME_TYPES[ext] || "application/octet-stream";
   const isHtml = ext === ".html";
+  let cacheControl = "no-cache";
+  if (NODE_ENV === "production" && !isHtml) {
+    cacheControl = options.versioned
+      ? "public, max-age=31536000, immutable"
+      : "public, max-age=604800, stale-while-revalidate=86400";
+  }
+  const compressible = COMPRESSIBLE_EXTS.has(ext) && stat.size >= 1024;
   const headers = {
     "Content-Type": type,
     "Accept-Ranges": "bytes",
-    "Cache-Control": isHtml || NODE_ENV !== "production" ? "no-cache" : "public, max-age=3600",
+    "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
   };
+  if (compressible) {
+    headers.Vary = "Accept-Encoding";
+  }
 
   const range = req.headers.range;
   if (range) {
@@ -129,6 +190,22 @@ function serveFile(req, res, filePath) {
       res.end();
       return;
     }
+  }
+
+  const encoding = compressible ? pickEncoding(req.headers["accept-encoding"]) : null;
+  if (encoding) {
+    const buffer = compressedFile(filePath, stat, encoding);
+    res.writeHead(200, {
+      ...headers,
+      "Content-Encoding": encoding,
+      "Content-Length": buffer.length,
+    });
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+    res.end(buffer);
+    return;
   }
 
   res.writeHead(200, { ...headers, "Content-Length": stat.size });
@@ -202,7 +279,7 @@ const server = http.createServer(async (req, res) => {
 
     const pageFile = resolvePage(pageKey) || (pathname.endsWith(".html") ? pathname.slice(1) : null);
     if (pageFile) {
-      serveFile(req, res, path.join(ROOT, pageFile));
+      serveFile(req, res, path.join(ROOT, pageFile), { versioned: url.searchParams.has("v") });
       return;
     }
 
@@ -218,7 +295,7 @@ const server = http.createServer(async (req, res) => {
       res.end("Accès refusé.");
       return;
     }
-    serveFile(req, res, filePath);
+    serveFile(req, res, filePath, { versioned: url.searchParams.has("v") });
   } catch (error) {
     console.error(error);
     if (!res.headersSent) {
