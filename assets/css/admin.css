@@ -29,3 +29,5 @@
 .adm__mini--ko { background: transparent; }
 .adm__mini:disabled { opacity: 0.5; }
 .admin textarea, .admin select { width: 100%; font: inherit; }
+.check { display: flex; gap: 0.6rem; align-items: center; margin: 0.8rem 0; font-size: 0.9rem; }
+.check input { width: auto; }

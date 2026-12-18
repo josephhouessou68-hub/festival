@@ -50,6 +50,7 @@ const CLEAN_ROUTES = {
   "/inscription": "inscription.html",
   "/mon-compte": "mon-compte.html",
   "/admin": "admin.html",
+  "/reseller": "reseller.html",
   "/mot-de-passe-oublie": "mot-de-passe-oublie.html",
 };
 
