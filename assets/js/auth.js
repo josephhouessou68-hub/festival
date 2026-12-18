@@ -22,6 +22,7 @@
       error.fields = data.fields || {};
       error.code = data.code || "";
       error.status = response.status;
+      error.emailSent = data.emailSent;
       throw error;
     }
     return data;
@@ -142,7 +143,8 @@
         window.location.assign(safeNext(params.get("next")));
       } catch (error) {
         if (error.code === "EMAIL_NOT_VERIFIED") {
-          window.location.assign(`/inscription?verifier=1&email=${encodeURIComponent(email)}`);
+          const delivery = error.emailSent === false ? "&emailSent=0" : "";
+          window.location.assign(`/inscription?verifier=1&email=${encodeURIComponent(email)}${delivery}`);
           return;
         }
         setMessage(message, error.message, "is-error");
@@ -185,7 +187,7 @@
     const resend = verifyForm.querySelector("[data-resend-code]");
 
     if (params.get("verifier") === "1" && emailPattern.test(params.get("email") || "")) {
-      showVerify(String(params.get("email")).toLowerCase(), true);
+      showVerify(String(params.get("email")).toLowerCase(), params.get("emailSent") !== "0");
     }
 
     verifyForm.addEventListener("submit", async (event) => {

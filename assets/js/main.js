@@ -182,8 +182,9 @@ document.querySelectorAll("[data-countdown]").forEach((countdown) => {
 
 document.querySelectorAll("[data-newsletter]").forEach((form) => {
   const message = form.querySelector("[data-form-message]");
+  const submit = form.querySelector('button[type="submit"]');
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -191,20 +192,52 @@ document.querySelectorAll("[data-newsletter]").forEach((form) => {
       return;
     }
 
-    if (message) {
-      message.textContent = (document.documentElement.lang === "en" ? "Thanks! You are subscribed to the newsletter." : "Merci ! Ton inscription à la newsletter est confirmée.");
-      message.classList.remove("is-error");
-      message.classList.add("is-success");
+    const en = document.documentElement.lang === "en";
+    const idleLabel = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = en ? "Subscribing…" : "Inscription…";
+    submit.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.elements.namedItem("email").value,
+          lang: en ? "en" : "fr",
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || (en ? "Subscription failed." : "Inscription impossible."));
+      if (message) {
+        message.textContent = data.emailSent === false
+          ? (en ? "Your address was saved, but the welcome email could not be sent. Please try again later." : "Ton adresse est enregistrée, mais l'e-mail de bienvenue n'a pas pu être envoyé. Réessaie plus tard.")
+          : data.alreadySubscribed
+            ? (en ? "This address is already subscribed." : "Cette adresse est déjà inscrite.")
+            : (en ? "Thanks! Check your inbox for a welcome email." : "Merci ! Vérifie ta boîte de réception pour l'e-mail de bienvenue.");
+        message.classList.remove("is-error", "is-success");
+        message.classList.add(data.emailSent === false ? "is-error" : "is-success");
+      }
+      if (data.emailSent !== false) form.reset();
+    } catch (error) {
+      if (message) {
+        message.textContent = error.message || (en ? "Connection failed." : "Connexion impossible.");
+        message.classList.remove("is-success");
+        message.classList.add("is-error");
+      }
+    } finally {
+      submit.disabled = false;
+      submit.textContent = idleLabel;
+      submit.removeAttribute("aria-busy");
     }
-
-    form.reset();
   });
 });
 
 document.querySelectorAll("[data-contact-form]").forEach((form) => {
   const message = form.querySelector("[data-form-message]");
+  const submit = form.querySelector('button[type="submit"]');
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -212,13 +245,43 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
       return;
     }
 
-    if (message) {
-      message.textContent = (document.documentElement.lang === "en" ? "Message sent! The team will reply within 48 business hours." : "Message envoyé ! L'équipe te répond sous 48 h ouvrées.");
-      message.classList.remove("is-error");
-      message.classList.add("is-success");
+    const en = document.documentElement.lang === "en";
+    const idleLabel = submit.textContent;
+    const body = Object.fromEntries(new FormData(form).entries());
+    body.consentement = form.elements.namedItem("consentement").checked;
+    body.lang = en ? "en" : "fr";
+    submit.disabled = true;
+    submit.textContent = en ? "Sending…" : "Envoi en cours…";
+    submit.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || (en ? "Message could not be sent." : "Message impossible à envoyer."));
+      const delivered = data.notificationSent && data.confirmationSent;
+      if (message) {
+        message.textContent = delivered
+          ? (en ? "Message received. A confirmation email is on its way; the team will reply within 48 business hours." : "Message reçu. Un e-mail de confirmation arrive ; l'équipe te répondra sous 48 h ouvrées.")
+          : (en ? "Your message was saved, but one or more emails could not be sent. Please contact us directly if urgent." : "Ton message est enregistré, mais un ou plusieurs e-mails n'ont pas pu être envoyés. Contacte-nous directement si c'est urgent.");
+        message.classList.remove("is-error", "is-success");
+        message.classList.add(delivered ? "is-success" : "is-error");
+      }
+      form.reset();
+    } catch (error) {
+      if (message) {
+        message.textContent = error.message || (en ? "Connection failed." : "Connexion impossible.");
+        message.classList.remove("is-success");
+        message.classList.add("is-error");
+      }
+    } finally {
+      submit.disabled = false;
+      submit.textContent = idleLabel;
+      submit.removeAttribute("aria-busy");
     }
-
-    form.reset();
   });
 });
 
