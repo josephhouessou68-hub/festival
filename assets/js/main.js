@@ -1,5 +1,17 @@
 document.documentElement.classList.add("js");
 
+// Lien de revendeur : ?r=REV-XXXXX, mémorisé 30 jours et envoyé au paiement.
+try {
+  const r = new URLSearchParams(location.search).get("r");
+  if (r && /^REV-[A-Za-z0-9]{5}$/.test(r)) localStorage.setItem("mfb_reseller", `${r.toUpperCase()}|${Date.now()}`);
+} catch { /* stockage indisponible */ }
+const resellerCode = () => {
+  try {
+    const [code, at] = String(localStorage.getItem("mfb_reseller") || "").split("|");
+    return code && Date.now() - Number(at) < 30 * 864e5 ? code : "";
+  } catch { return ""; }
+};
+
 const loader = document.querySelector(".loader");
 
 if (loader) {
@@ -331,6 +343,7 @@ if (bookingDialog) {
             quantite: Number(data.quantite) || 1,
             lang: EN ? "en" : "fr",
             cc: document.documentElement.dataset.cc || "",
+            reseller: resellerCode(),
           }),
         });
         const payload = await response.json().catch(() => ({}));
