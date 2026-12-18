@@ -36,6 +36,7 @@
   const show = async (r) => {
     if (r.status !== 200) return alert(r.data.error || "Action impossible.");
     if (r.data.accessCode) alert(`L'e-mail n'a pas pu être envoyé. Code d'accès à transmettre (affiché une seule fois) :\n\n${r.data.accessCode}`);
+    else if (r.data.emailSent === false) alert("Action enregistrée, mais l'e-mail de notification n'a pas été envoyé.");
     if (r.data.total) alert(`Commissions marquées payées : ${sums(r.data.total)}`);
   };
 
@@ -127,7 +128,10 @@
       const response = await fetch("/api/reseller/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await response.json().catch(() => ({}));
       msg.className = "form-message" + (response.ok ? "" : " account-error");
-      msg.textContent = response.ok ? "Demande envoyée. Tu recevras ton code et ton lien par e-mail dès qu'elle sera validée." : data.error || "Envoi impossible.";
+      msg.textContent = response.ok
+        ? data.emailSent === false ? "Demande enregistrée, mais la notification par e-mail à l'équipe n'a pas été envoyée." : "Demande envoyée. Tu recevras ton code et ton lien par e-mail dès qu'elle sera validée."
+        : data.error || "Envoi impossible.";
+      if (response.ok && data.emailSent === false) msg.className += " account-error";
       if (response.ok) form.reset();
     } catch {
       msg.className = "form-message account-error";

@@ -68,6 +68,7 @@
         b.disabled = true;
         const { status, data } = await api(path, { method: "POST" });
         if (status === 200 && data.code) alert(`L'e-mail n'a pas pu être envoyé. Code à transmettre (affiché une seule fois) :\n\n${data.code}`);
+        else if (status === 200 && data.emailSent === false) alert("Action enregistrée, mais l'e-mail de notification n'a pas été envoyé.");
         else if (status !== 200) alert(data.error || "Action impossible.");
         loadOrg();
       });
@@ -94,7 +95,12 @@
       const li = document.createElement("li");
       li.style.flexDirection = "column";
       li.append(text("span", `${m.prenom} ${m.nom}${m.active ? "" : " (révoqué)"}`), text("small", `${m.fonction || ""} · ${m.email}`));
-      if (m.active) rowButtons(li, [["Révoquer", `/api/admin/staff/${m.id}/revoke`, true]]);
+      if (m.active) {
+        const actions = [];
+        if (!m.email_sent) actions.push(["Renvoyer le code", `/api/admin/staff/${m.id}/resend-code`]);
+        actions.push(["Révoquer", `/api/admin/staff/${m.id}/revoke`, true]);
+        rowButtons(li, actions);
+      }
       return li;
     }));
     if (!(data.team || []).length) team.replaceChildren(text("li", "Aucun membre pour l'instant."));
@@ -276,7 +282,10 @@
       const response = await fetch("/api/staff/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await response.json().catch(() => ({}));
       msg.className = "form-message" + (response.ok ? "" : " account-error");
-      msg.textContent = response.ok ? "Demande envoyée. Tu recevras ton code par e-mail dès qu'elle sera validée." : data.error || "Envoi impossible.";
+      msg.textContent = response.ok
+        ? data.emailSent === false ? "Demande enregistrée, mais la notification par e-mail à l'équipe n'a pas été envoyée." : "Demande envoyée. Tu recevras ton code par e-mail dès qu'elle sera validée."
+        : data.error || "Envoi impossible.";
+      if (response.ok && data.emailSent === false) msg.className += " account-error";
       if (response.ok) form.reset();
     } catch {
       msg.className = "form-message account-error";
