@@ -566,7 +566,10 @@
               openTicketViewer(picture.src, picture.alt);
             }
           });
-          art.append(badge, picture, caption);
+          const frame = document.createElement("div");
+          frame.className = "ticket-art__frame";
+          frame.append(picture);
+          art.append(badge, frame, caption);
           list.appendChild(art);
         }
       });
