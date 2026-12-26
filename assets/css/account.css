@@ -623,3 +623,53 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+
+/* Billet : centré sur tous les écrans, orientation adaptée à l'appareil. */
+.ticket-list {
+  justify-items: center;
+}
+
+.ticket-art {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ticket-art__frame {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.ticket-art__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ticket-art figcaption {
+  justify-content: center;
+}
+
+/* Téléphone en portrait : le billet s'affiche à la verticale, QR code bien lisible. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .ticket-art {
+    max-width: 340px;
+  }
+
+  .ticket-art__frame {
+    width: min(82vw, 300px);
+    aspect-ratio: 1 / 3;
+  }
+
+  .ticket-art__frame img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
