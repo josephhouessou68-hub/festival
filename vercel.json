@@ -126,6 +126,15 @@
   },
   "headers": [
     {
+      "source": "/deck(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {
@@ -201,6 +210,17 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "deck.madforbounce.xyz"
+        }
+      ],
+      "destination": "/deck",
+      "permanent": false
+    },
     {
       "source": "/(.*)",
       "has": [
