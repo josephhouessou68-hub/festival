@@ -27,6 +27,7 @@ if (fs.existsSync(enDir)) {
   }
 });
 
+fs.cpSync(path.join(root, "deck"), path.join(out, "deck"), { recursive: true });
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
 
 console.log(`Build statique : ${pages.length} pages, SEO et assets copiés dans dist/.`);
