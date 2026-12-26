@@ -97,6 +97,13 @@
   };
 
   const loginForm = document.querySelector("[data-login-form]");
+  // Garde la destination (ex. retour vers la boutique) si le visiteur choisit de creer son compte.
+  const nextForLinks = params.get("next");
+  if (nextForLinks) {
+    document.querySelectorAll('a[href="/inscription"]').forEach((link) => {
+      link.href = `/inscription?next=${encodeURIComponent(nextForLinks)}`;
+    });
+  }
 
   if (loginForm) {
     const message = loginForm.querySelector("[data-form-message]");
@@ -205,7 +212,8 @@
           method: "POST",
           body: JSON.stringify({ email: verifyEmail, code }),
         });
-        window.location.assign(`/connexion?inscription=1&email=${encodeURIComponent(verifyEmail)}`);
+        const nextParam = params.get("next") && safeNext(params.get("next")) !== "/mon-compte" ? `&next=${encodeURIComponent(params.get("next"))}` : "";
+        window.location.assign(`/connexion?inscription=1&email=${encodeURIComponent(verifyEmail)}${nextParam}`);
       } catch (error) {
         setMessage(message, error.message, "is-error");
         if (Object.keys(error.fields || {}).length) {
