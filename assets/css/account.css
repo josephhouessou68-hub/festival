@@ -652,3 +652,8 @@
 .ticket-art figcaption {
   justify-content: center;
 }
+
+.ticket-art__status.is-free {
+  background: #f4c63d;
+  color: #0a0810;
+}

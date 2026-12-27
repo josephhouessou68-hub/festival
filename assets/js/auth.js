@@ -507,55 +507,15 @@
           art.className = "ticket-art";
           const badge = document.createElement("p");
           badge.className = `ticket-art__status${ticket.status === "paye" ? " is-paid" : ""}`;
-          badge.textContent = ticket.statusLabel || "";
+          const offered = /offert/i.test(String(ticket.price || ""));
+          if (offered) badge.classList.add("is-free");
+          badge.textContent = offered ? "FREE" : ticket.statusLabel || "";
           const picture = document.createElement("img");
           picture.src = `/api/tickets/${encodeURIComponent(ticket.id)}/image?v=4`;
           picture.alt = `Billet ${ticket.type || ""} ${ticket.reference}`.trim();
           picture.width = 1500;
           picture.height = 500;
           picture.loading = "lazy";
-          const caption = document.createElement("figcaption");
-          const details = document.createElement("dl");
-          details.className = "ticket-art__details";
-          const addDetail = (label, value) => {
-            const wrap = document.createElement("div");
-            const term = document.createElement("dt");
-            term.textContent = label;
-            const desc = document.createElement("dd");
-            desc.textContent = value;
-            wrap.append(term, desc);
-            details.appendChild(wrap);
-          };
-          addDetail("Pass", ticket.type || "Pass festival");
-          addDetail("Prix", ticket.price || "—");
-          addDetail("Quantité", `${ticket.quantite || 1} pass`);
-          caption.append(details);
-          if (ticket.status === "paye" && chain && chain.enabled) {
-            const nft = document.createElement("p");
-            nft.className = "ticket-art__nft";
-            if (ticket.nftTokenId) {
-              if (chain.explorer && chain.contract) {
-                const link = document.createElement("a");
-                link.href = `${chain.explorer}/address/${chain.contract}`;
-                link.target = "_blank";
-                link.rel = "noopener";
-                link.textContent = `NFT ${ticket.reference} · voir sur la blockchain`;
-                nft.append(link);
-              } else {
-                nft.textContent = `NFT ${ticket.reference}`;
-              }
-            } else {
-              nft.textContent = "NFT en cours de création…";
-            }
-            caption.append(nft);
-          }
-          if (ticket.status === "paye") {
-            const download = document.createElement("a");
-            download.href = picture.src;
-            download.download = `billet-${ticket.reference}.png`;
-            download.textContent = "Télécharger mon billet";
-            caption.append(download);
-          }
           picture.tabIndex = 0;
           picture.setAttribute("role", "button");
           picture.title = "Toucher pour voir le billet en entier";
@@ -569,19 +529,13 @@
           const frame = document.createElement("div");
           frame.className = "ticket-art__frame";
           frame.append(picture);
-          art.append(badge, frame, caption);
+          art.append(badge, frame);
           list.appendChild(art);
         }
       });
 
       ticketsRoot.appendChild(list);
 
-      if (wallet && chain && chain.enabled) {
-        const walletNote = document.createElement("p");
-        walletNote.className = "account-panel__hint";
-        walletNote.textContent = `Ton wallet de billets (${chain.network}) : ${wallet}`;
-        ticketsRoot.appendChild(walletNote);
-      }
     };
 
     if (logoutButton) {
