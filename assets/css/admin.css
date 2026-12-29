@@ -27,6 +27,8 @@
 .adm__actions { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
 .adm__mini { padding: 0.45rem 0.9rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--poster-gold, #f4c63d); color: var(--ink); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 .adm__mini--ko { background: transparent; }
+.adm__select { padding: 0.4rem 0.7rem; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.8rem; max-width: 100%; }
+.adm__actions { flex-wrap: wrap; align-items: center; }
 .adm__mini:disabled { opacity: 0.5; }
 .admin textarea, .admin select { width: 100%; font: inherit; }
 .check { display: flex; gap: 0.6rem; align-items: center; margin: 0.8rem 0; font-size: 0.9rem; }

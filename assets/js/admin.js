@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY = "mfb_staff";
-  const state = { token: "", stream: null, timer: null, busy: false, last: "", lastAt: 0, detector: null };
+  const state = { role: "", groupe: null, groupes: {}, token: "", stream: null, timer: null, busy: false, last: "", lastAt: 0, detector: null };
 
   const fmtTime = (value) => (value ? new Date(value).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Porto-Novo" }) : "");
   const nice = (ticket) => [ticket.prenom, ticket.nom].filter(Boolean).join(" ");
@@ -32,41 +32,96 @@
     return box;
   }
 
+  // Interface adaptée au groupe de la personne connectée.
+  const VUES = {
+    acces: ["Entrée", "Scanner les pass", "", ""],
+    marketing: ["Marketing", "Ventes et audience", "Marketing et communication", "Ton espace affiche les ventes par catégorie de pass, sans données personnelles. D'autres outils arriveront ici."],
+    operations: ["Opérations", "Jour J", "Opérations", "Ton espace opérations est en préparation : planning, tâches et checklists du jour J arriveront ici."],
+    direction: ["Direction", "Vue d'ensemble", "", ""],
+    aucun: ["Bienvenue", "En attente d'attribution", "Ton groupe n'est pas encore attribué", "L'organisation va t'attribuer ton groupe et ta fonction. Reviens bientôt sur cette page."],
+  };
+
+  function applyView(data) {
+    const key = VUES[state.groupe] ? state.groupe : "aucun";
+    const [eyebrow, title, infoTitle, infoText] = VUES[key];
+    $("adm-eyebrow").textContent = eyebrow;
+    $("adm-title").textContent = title;
+    const canScan = key === "acces" || key === "direction";
+    $("adm-scan").hidden = !canScan;
+    if (!canScan) stopCamera();
+    $("adm-info").hidden = !infoText;
+    $("adm-info-title").textContent = infoTitle;
+    $("adm-info-text").textContent = infoText;
+    $("adm-sales").hidden = !(key === "marketing" || key === "direction");
+  }
+
+  function renderSales(rows) {
+    const list = $("adm-sales-list");
+    if (!rows) return;
+    list.replaceChildren(...rows.map((row) => {
+      const li = document.createElement("li");
+      li.append(text("span", row.type), text("span", `${row.personnes} personne${row.personnes > 1 ? "s" : ""} · ${row.billets} billet${row.billets > 1 ? "s" : ""}`));
+      return li;
+    }));
+    if (!rows.length) list.replaceChildren(text("li", "Aucune vente pour l'instant."));
+  }
+
+  function groupSelect(selected, withEmpty) {
+    const select = document.createElement("select");
+    select.className = "adm__select";
+    select.setAttribute("aria-label", "Groupe");
+    if (withEmpty) select.append(new Option("Groupe : à choisir plus tard", ""));
+    Object.entries(state.groupes).forEach(([key, label]) => {
+      if (key === "direction" && state.role !== "admin") return;
+      select.append(new Option(label, key));
+    });
+    select.value = selected && [...select.options].some((o) => o.value === selected) ? selected : "";
+    return select;
+  }
+
   async function refresh() {
     const { status, data } = await api("/api/admin/stats");
     if (status === 401) { logout(); return false; }
     if (status !== 200) return true;
+    state.role = data.role || "";
+    state.groupe = data.groupe || null;
+    state.groupes = data.groupes || {};
+    applyView(data);
     const today = data.today || {};
     $("adm-day").textContent = today.open
       ? today.number ? `Jour ${today.number} du festival` : "Mode test (hors festival)"
       : "Festival fermé : aucune entrée à valider";
-    const scansToday = (data.perDay || []).find((row) => row.day === today.day);
-    $("adm-stats").replaceChildren(
-      stat(scansToday ? scansToday.billets : 0, "Scannés aujourd'hui"),
-      stat(scansToday ? scansToday.personnes : 0, "Personnes"),
-      stat(data.paid ? data.paid.billets : 0, "Billets payés")
-    );
-    const list = $("adm-recent");
-    list.replaceChildren(...(data.recent || []).map((row) => {
-      const li = document.createElement("li");
-      const left = document.createElement("div");
-      left.append(text("span", nice(row) || row.reference), text("small", `${row.type} · ${row.reference}`));
-      li.append(left, text("span", `${fmtTime(row.scanned_at)}${row.quantite > 1 ? ` · ×${row.quantite}` : ""}`));
-      return li;
-    }));
-    if (!data.recent || !data.recent.length) list.replaceChildren(text("li", "Aucun scan pour l'instant."));
+    renderSales(data.sales);
+    if (data.perDay) {
+      const scansToday = (data.perDay || []).find((row) => row.day === today.day);
+      $("adm-stats").replaceChildren(
+        stat(scansToday ? scansToday.billets : 0, "Scannés aujourd'hui"),
+        stat(scansToday ? scansToday.personnes : 0, "Personnes"),
+        stat(data.paid ? data.paid.billets : 0, "Billets payés")
+      );
+      const list = $("adm-recent");
+      list.replaceChildren(...(data.recent || []).map((row) => {
+        const li = document.createElement("li");
+        const left = document.createElement("div");
+        left.append(text("span", nice(row) || row.reference), text("small", `${row.type} · ${row.reference}`));
+        li.append(left, text("span", `${fmtTime(row.scanned_at)}${row.quantite > 1 ? ` · ×${row.quantite}` : ""}`));
+        return li;
+      }));
+      if (!data.recent || !data.recent.length) list.replaceChildren(text("li", "Aucun scan pour l'instant."));
+    }
     return true;
   }
 
-  function rowButtons(li, items) {
+  function rowButtons(li, items, select) {
     const box = document.createElement("div");
     box.className = "adm__actions";
-    items.forEach(([label, path, danger]) => {
+    if (select) box.append(select);
+    items.forEach(([label, path, danger, useGroup]) => {
       const b = text("button", label, "adm__mini" + (danger ? " adm__mini--ko" : ""));
       b.type = "button";
       b.addEventListener("click", async () => {
         b.disabled = true;
-        const { status, data } = await api(path, { method: "POST" });
+        const { status, data } = await api(path, { method: "POST", body: useGroup && select ? { groupe: select.value } : undefined });
         if (status === 200 && data.code) alert(`L'e-mail n'a pas pu être envoyé. Code à transmettre (affiché une seule fois) :\n\n${data.code}`);
         else if (status === 200 && data.emailSent === false) alert("Action enregistrée, mais l'e-mail de notification n'a pas été envoyé.");
         else if (status !== 200) alert(data.error || "Action impossible.");
@@ -86,7 +141,7 @@
       const li = document.createElement("li");
       li.style.flexDirection = "column";
       li.append(text("span", `${r.prenom} ${r.nom} · ${r.age} ans · ${r.sexe}`), text("small", `${r.fonction} · ${r.email}${r.telephone ? " · " + r.telephone : ""}${r.message ? " · " + r.message : ""}`));
-      rowButtons(li, [["Approuver", `/api/admin/requests/${r.id}/approve`], ["Refuser", `/api/admin/requests/${r.id}/refuse`, true]]);
+      rowButtons(li, [["Approuver", `/api/admin/requests/${r.id}/approve`, false, true], ["Refuser", `/api/admin/requests/${r.id}/refuse`, true]], groupSelect(r.groupe_suggere, true));
       return li;
     }));
     if (!(data.requests || []).length) reqs.replaceChildren(text("li", "Aucune demande en attente."));
@@ -94,12 +149,13 @@
     team.replaceChildren(...(data.team || []).map((m) => {
       const li = document.createElement("li");
       li.style.flexDirection = "column";
-      li.append(text("span", `${m.prenom} ${m.nom}${m.active ? "" : " (révoqué)"}`), text("small", `${m.fonction || ""} · ${m.email}`));
+      li.append(text("span", `${m.prenom} ${m.nom}${m.active ? "" : " (révoqué)"}`), text("small", `${m.fonction || ""} · ${m.groupe ? (state.groupes[m.groupe] || m.groupe) : "groupe à attribuer"} · ${m.email}`));
       if (m.active) {
         const actions = [];
         if (!m.email_sent) actions.push(["Renvoyer le code", `/api/admin/staff/${m.id}/resend-code`]);
+        actions.unshift(["Changer le groupe", `/api/admin/staff/${m.id}/group`, false, true]);
         actions.push(["Révoquer", `/api/admin/staff/${m.id}/revoke`, true]);
-        rowButtons(li, actions);
+        rowButtons(li, actions, groupSelect(m.groupe, true));
       }
       return li;
     }));
@@ -249,6 +305,9 @@
     $("adm-login").hidden = false;
     $("adm-day").textContent = "Espace équipe";
     $("adm-org").hidden = true;
+    $("adm-scan").hidden = true;
+    $("adm-sales").hidden = true;
+    $("adm-info").hidden = true;
   }
 
   async function enter(token) {
