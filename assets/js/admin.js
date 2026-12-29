@@ -247,7 +247,7 @@
     $("adm-app").hidden = true;
     $("adm-logout").hidden = true;
     $("adm-login").hidden = false;
-    $("adm-day").textContent = "Espace staff";
+    $("adm-day").textContent = "Espace équipe";
     $("adm-org").hidden = true;
   }
 
