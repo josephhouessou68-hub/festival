@@ -1,5 +1,5 @@
 const TRACKS = [
-  { title: "Midnight Concrete", src: "assets/audio/midnight-concrete.mp3", start: 0, end: 169.5 }
+  { title: "Midnight Concrete", src: "/assets/audio/midnight-concrete.mp3", start: 0, end: 169.5 }
 ];
 
 const MAX_VOLUME = 0.5;
