@@ -13,14 +13,14 @@
   <link rel="preload" href="assets/fonts/FunnelDisplayExBoldCondensed-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261214">
   <link rel="stylesheet" href="assets/css/account.css?v=20261227b">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261216a">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261229c">
   <link rel="stylesheet" href="assets/css/motion.css?v=20261217b">
   <script>
     document.documentElement.classList.add("js");
   </script>
   <script src="assets/js/main.js?v=20261218s" defer></script>
   <script src="assets/js/account-nav.js?v=20261214" defer></script>
-  <script src="assets/js/admin.js?v=20261229b" defer></script>
+  <script src="assets/js/admin.js?v=20261229c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -122,39 +122,51 @@
         <div id="adm-app" hidden>
           <div class="account-head">
             <div>
-              <p class="eyebrow">Entrée</p>
-              <h2>Scanner les pass</h2>
+              <p class="eyebrow" id="adm-eyebrow">Entrée</p>
+              <h2 id="adm-title">Scanner les pass</h2>
             </div>
             <div class="account-head__actions">
               <button class="btn btn--ghost" type="button" id="adm-logout">Quitter</button>
             </div>
           </div>
 
-          <div class="admin-stats" id="adm-stats"></div>
-
-          <div class="account-panel">
-            <h3>Scanner un pass</h3>
-            <p class="account-panel__hint">Place le QR code du pass devant la caméra, ou saisis son numéro.</p>
-            <div class="adm__camera" id="adm-camera" hidden>
-              <video id="adm-video" playsinline muted></video>
-              <div class="adm__frame"></div>
-            </div>
-            <button type="button" id="adm-cam-btn" class="btn btn--primary btn--block">Scanner un QR code</button>
-            <p id="adm-cam-note" class="form-message account-error" hidden></p>
-            <form id="adm-manual" class="adm__manual" autocomplete="off">
-              <div class="field">
-                <label for="adm-code">Numéro du pass</label>
-                <input id="adm-code" type="text" placeholder="MDF-XXXXX" maxlength="24" autocapitalize="characters" spellcheck="false">
-              </div>
-              <button type="submit" class="btn btn--ghost">Valider</button>
-            </form>
+          <div class="account-panel" id="adm-info" hidden>
+            <h3 id="adm-info-title"></h3>
+            <p class="account-panel__hint" id="adm-info-text"></p>
           </div>
 
-          <div id="adm-result" class="adm__result" role="status" aria-live="polite" hidden></div>
+          <div class="account-panel" id="adm-sales" hidden>
+            <h3>Ventes par pass</h3>
+            <ul id="adm-sales-list" class="adm__list"></ul>
+          </div>
 
-          <div class="account-panel">
-            <h3>Derniers scans</h3>
-            <ul id="adm-recent" class="adm__list"></ul>
+          <div id="adm-scan" hidden>
+            <div class="admin-stats" id="adm-stats"></div>
+
+            <div class="account-panel">
+              <h3>Scanner un pass</h3>
+              <p class="account-panel__hint">Place le QR code du pass devant la caméra, ou saisis son numéro.</p>
+              <div class="adm__camera" id="adm-camera" hidden>
+                <video id="adm-video" playsinline muted></video>
+                <div class="adm__frame"></div>
+              </div>
+              <button type="button" id="adm-cam-btn" class="btn btn--primary btn--block">Scanner un QR code</button>
+              <p id="adm-cam-note" class="form-message account-error" hidden></p>
+              <form id="adm-manual" class="adm__manual" autocomplete="off">
+                <div class="field">
+                  <label for="adm-code">Numéro du pass</label>
+                  <input id="adm-code" type="text" placeholder="MDF-XXXXX" maxlength="24" autocapitalize="characters" spellcheck="false">
+                </div>
+                <button type="submit" class="btn btn--ghost">Valider</button>
+              </form>
+            </div>
+
+            <div id="adm-result" class="adm__result" role="status" aria-live="polite" hidden></div>
+
+            <div class="account-panel">
+              <h3>Derniers scans</h3>
+              <ul id="adm-recent" class="adm__list"></ul>
+            </div>
           </div>
 
           <div id="adm-org" hidden>
