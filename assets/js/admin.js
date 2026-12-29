@@ -267,6 +267,16 @@
     return true;
   }
 
+  // Courte description affichée sous la fonction choisie.
+  const FONCTION_INFOS = {
+    Marketing: "Étude des publics, positionnement, stratégie d'acquisition, offres et actions pour attirer festivaliers et partenaires.",
+  };
+  $("rq-fonction").addEventListener("change", (event) => {
+    const info = FONCTION_INFOS[event.target.value] || "";
+    $("rq-fonction-hint").textContent = info;
+    $("rq-fonction-hint").hidden = !info;
+  });
+
   const show = (req) => { $("adm-login").hidden = req; $("adm-req").hidden = !req; };
   $("adm-req-open").addEventListener("click", () => show(true));
   $("adm-req-back").addEventListener("click", () => show(false));
@@ -286,7 +296,7 @@
         ? data.emailSent === false ? "Demande enregistrée, mais la notification par e-mail à l'équipe n'a pas été envoyée." : "Demande envoyée. Tu recevras ton code par e-mail dès qu'elle sera validée."
         : data.error || "Envoi impossible.";
       if (response.ok && data.emailSent === false) msg.className += " account-error";
-      if (response.ok) form.reset();
+      if (response.ok) { form.reset(); $("rq-fonction-hint").hidden = true; }
     } catch {
       msg.className = "form-message account-error";
       msg.textContent = "Connexion impossible.";
