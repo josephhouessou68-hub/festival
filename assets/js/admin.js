@@ -66,11 +66,11 @@
     if (!rows.length) list.replaceChildren(text("li", "Aucune vente pour l'instant."));
   }
 
-  function groupSelect(selected, withEmpty) {
+  function groupSelect(selected, emptyLabel) {
     const select = document.createElement("select");
     select.className = "adm__select";
     select.setAttribute("aria-label", "Groupe");
-    if (withEmpty) select.append(new Option("Groupe : à choisir plus tard", ""));
+    if (emptyLabel) select.append(new Option(emptyLabel, ""));
     Object.entries(state.groupes).forEach(([key, label]) => {
       if (key === "direction" && state.role !== "admin") return;
       select.append(new Option(label, key));
@@ -141,7 +141,7 @@
       const li = document.createElement("li");
       li.style.flexDirection = "column";
       li.append(text("span", `${r.prenom} ${r.nom} · ${r.age} ans · ${r.sexe}`), text("small", `${r.fonction} · ${r.email}${r.telephone ? " · " + r.telephone : ""}${r.message ? " · " + r.message : ""}`));
-      rowButtons(li, [["Approuver", `/api/admin/requests/${r.id}/approve`, false, true], ["Refuser", `/api/admin/requests/${r.id}/refuse`, true]], groupSelect(r.groupe_suggere, true));
+      rowButtons(li, [["Approuver", `/api/admin/requests/${r.id}/approve`, false, true], ["Refuser", `/api/admin/requests/${r.id}/refuse`, true]], groupSelect("", r.groupe_suggere ? `Groupe automatique : ${state.groupes[r.groupe_suggere] || r.groupe_suggere}${r.groupe_suggere === "direction" && state.role !== "admin" ? " (à attribuer par le fondateur)" : ""}` : "Groupe : à attribuer plus tard"));
       return li;
     }));
     if (!(data.requests || []).length) reqs.replaceChildren(text("li", "Aucune demande en attente."));
@@ -155,7 +155,7 @@
         if (!m.email_sent) actions.push(["Renvoyer le code", `/api/admin/staff/${m.id}/resend-code`]);
         actions.unshift(["Changer le groupe", `/api/admin/staff/${m.id}/group`, false, true]);
         actions.push(["Révoquer", `/api/admin/staff/${m.id}/revoke`, true]);
-        rowButtons(li, actions, groupSelect(m.groupe, true));
+        rowButtons(li, actions, groupSelect(m.groupe, "Groupe : à attribuer"));
       }
       return li;
     }));
